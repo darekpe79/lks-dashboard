@@ -44,6 +44,7 @@ concurrency:
 
 jobs:
   refresh:
+    # Jednodniowa przerwa 2026-12-03 (czas polski); ręczne testy nadal dostępne.
     runs-on: ubuntu-latest
 
     steps:
@@ -74,6 +75,13 @@ jobs:
         id: freshness
         shell: bash
         run: |
+          # Jednodniowa przerwa w automatycznych zapytaniach do API.
+          if [[ "${{ github.event_name }}" == "schedule" && "$(TZ=Europe/Warsaw date +%F)" == "2026-12-03" ]]; then
+            echo "run_api=false" >> "$GITHUB_OUTPUT"
+            echo "Przerwa w automatycznym odświeżaniu: 2026-12-03."
+            exit 0
+          fi
+
           # Ręczne uruchomienie zawsze wykonujemy zgodnie z wyborem użytkownika.
           if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
             echo "run_api=true" >> "$GITHUB_OUTPUT"
