@@ -12,3 +12,18 @@
   #nav button:nth-child(n+5){grid-column:span 4}
   .prob-grid small{overflow-wrap:anywhere}
 }
+
+/* Sort and filter controls scoped to interactive statistics tables. */
+.grid-tools{display:flex;align-items:flex-end;flex-wrap:wrap;gap:8px;margin:12px 0 8px}
+.grid-field{display:flex;flex-direction:column;gap:5px;flex:0 1 auto;min-width:0}
+.grid-field:first-child{flex:1 1 190px}
+.grid-field span{font-size:12px;font-weight:700;color:var(--muted)}
+.grid-field input,.grid-field select{font:inherit;border:1px solid #d5d6dc;background:#fff;color:#262832;border-radius:8px;padding:10px 12px;min-height:44px;max-width:100%;width:100%}
+.grid-field input:focus-visible{outline:3px solid #4769a8;outline-offset:2px}
+.grid-reset{font-size:12px;min-height:44px}
+.grid-hint{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;color:var(--muted);font-size:12px;margin:8px 0}
+.interactive-grid th{padding:4px 7px}
+.sort-head{display:inline-flex;align-items:center;gap:4px;padding:8px 2px;min-height:40px;border:0;border-radius:4px;background:transparent;font:inherit;font-weight:750;color:inherit;white-space:nowrap}
+.sort-head span{font-size:14px;color:#777}
+.sort-head.sorted,.sort-head.sorted span,.sort-head:hover{color:var(--red)}
+@media(max-width:600px){.grid-field{flex:1 1 135px}.grid-field:first-child{flex:1 1 100%}.grid-reset{flex:1 1 100%}.sort-head{min-height:44px}.grid-field input,.grid-field select{font-size:16px}}

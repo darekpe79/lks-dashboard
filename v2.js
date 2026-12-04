@@ -1,7 +1,7 @@
 const el=id=>document.getElementById(id);
 const esc=v=>String(v??"—").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const date=v=>v?new Date(v).toLocaleString("pl-PL",{timeZone:"Europe/Warsaw",day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}):"—";
-let d,tab=0,mode="total",selected=null,filter="all";
+let d,tab=0,mode="total",selected=null;
 const tabs=["Pulpit","Ostatni mecz","Najbliższy mecz","Terminarz","Tabela","Zawodnicy","Analityka"];
 const card=(title,body)=>'<article class="card"><h2>'+esc(title)+'</h2>'+body+'</article>';
 const grid=(...s)=>'<div class="grid">'+s.join("")+'</div>';
@@ -36,10 +36,89 @@ function dashboard(){let r=rows().find(r=>r.team.id===d.teamId),t=r.total,n=next
 
 function lastMatch(){const m=prev();return m?detail(m)+ '<button class="link" data-tab="3">Zobacz cały terminarz →</button>':card("Ostatni mecz","Brak zakończonych spotkań")}
 function opponent(){let m=next();if(!m)return card("Najbliższy mecz","Brak zaplanowanego spotkania");let id=m.homeTeam.id===d.teamId?m.awayTeam.id:m.homeTeam.id,rs=rows(),a=rs.find(r=>r.team.id===d.teamId),b=rs.find(r=>r.team.id===id),x=d.details[String(m.id)];let f=(d.opponentMatches||[]).filter(done).slice(-5).reverse();return '<div class="hero-grid single-hero">'+hero(m,true).replace('data-tab="2"','data-match="'+m.id+'"').replace('Zapowiedź i analiza →','Szczegóły spotkania →')+'</div>'+card("Prognoza przedmeczowa",compactPrediction(x))+grid(card("Forma ligowa rywala",form(d.opponentMatches||[],id)+table(["Data","Przeciwnik","Wynik","R"],f.map(g=>tr([shortDate(g.date),g.homeTeam.id===id?g.awayTeam.name:g.homeTeam.name,score(g),({W:"Z",D:"R",L:"P"})[result(g,id)]])))),card("Porównanie drużyn",b?table([a.team.name,"Statystyka",b.team.name],[tr([a.position,"Miejsce",b.position]),tr([a.points,"Punkty",b.points]),tr([a.total.games,"Mecze",b.total.games]),tr([a.total.scoredGoals,"Bramki zdobyte",b.total.scoredGoals]),tr([a.total.receivedGoals,"Bramki stracone",b.total.receivedGoals]),tr([a.total.wins+"–"+a.total.draws+"–"+a.total.loses,"Z–R–P",b.total.wins+"–"+b.total.draws+"–"+b.total.loses])]):"Brak danych"))}
-function fixtures(){if(selected!==null){const m=d.matches.find(m=>m.id===selected);if(m)return '<div class="controls"><button data-back-matches>← Wróć do terminarza</button></div><div id="match-detail" tabindex="-1">'+detail(m)+'</div>';selected=null}let ms=d.matches.filter(m=>filter==="all"||(filter==="done"?done(m):!done(m)));return card("Wyniki i terminarz",'<div class="controls"><select id="filter"><option value="all">Wszystkie</option><option value="done">Zakończone</option><option value="future">Pozostałe</option></select></div>'+ '<div class="scroll"><table><thead><tr><th>Data</th><th>Mecz</th><th>Wynik</th></tr></thead><tbody>'+ms.map(m=>'<tr><td>'+esc(date(m.date))+'</td><td><button class="link" data-match="'+m.id+'">'+esc(m.homeTeam.name+" – "+m.awayTeam.name)+'</button></td><td>'+esc(score(m))+'</td></tr>').join("")+'</tbody></table></div>')}
-function standings(){let rs=rows().slice();const pts=r=>mode==="total"?r.points:3*r[mode].wins+r[mode].draws;rs.sort((a,b)=>mode==="total"?a.position-b.position:pts(b)-pts(a)||(b[mode].scoredGoals-b[mode].receivedGoals)-(a[mode].scoredGoals-a[mode].receivedGoals)||b[mode].scoredGoals-a[mode].scoredGoals||a.team.name.localeCompare(b.team.name));return card("Tabela I ligi",'<div class="controls">'+[["total","Ogólna"],["home","Domowa"],["away","Wyjazdowa"]].map(([k,v])=>'<button data-mode="'+k+'" class="'+(mode===k?"active":"")+'">'+v+'</button>').join("")+'</div><small>'+(mode==="total"?"Pozycje dostawcy":"Klasyfikacja własna: punkty, bilans i bramki")+'</small><div class="scroll"><table><thead><tr>'+["#","Drużyna","M","Z","R","P","BR","+/-","PKT"].map(x=>'<th>'+x+'</th>').join("")+'</tr></thead><tbody>'+rs.map((r,i)=>{let t=r[mode];return '<tr class="'+(r.team.id===d.teamId?"lks":"")+'"><td>'+ (mode==="total"?r.position:i+1)+'</td><td>'+logo(r.team)+esc(r.team.name)+'</td>'+[t.games,t.wins,t.draws,t.loses,t.scoredGoals+":"+t.receivedGoals,t.scoredGoals-t.receivedGoals,pts(r)].map(v=>'<td>'+esc(v)+'</td>').join("")+'</tr>'}).join("")+'</tbody></table></div>')}
-function players(){let map=new Map(),covered=0;const add=(id,name,k)=>{if(!name)return;let key=id?"id:"+id:"name:"+name.toLowerCase();let p=map.get(key)||{name,g:0,a:0,y:0,r:0};if(name.length>p.name.length)p.name=name;p[k]++;map.set(key,p)};for(let m of completed()){let x=d.details[String(m.id)];if(!x?.events?.length)continue;covered++;for(let e of x.events){if(e.team.id!==d.teamId)continue;if(["Goal","Penalty"].includes(e.type)){add(e.playerId,e.player,"g");if(e.assist&&e.assistingPlayerId!==e.playerId)add(e.assistingPlayerId,e.assist,"a")}if(e.type==="Yellow Card")add(e.playerId,e.player,"y");if(e.type==="Red Card")add(e.playerId,e.player,"r")}}return card("Zawodnicy ŁKS",'<p class="notice">Ranking z zarejestrowanych wydarzeń: '+covered+' / '+completed().length+' meczów. Nie zastępuje oficjalnych statystyk; brak pełnych składów i minut.</p>'+table(["Zawodnik","Bramki","Asysty","ŻK","CK"],[...map.values()].sort((a,b)=>b.g-a.g||b.a-a.a||a.name.localeCompare(b.name)).map(p=>tr([p.name,p.g,p.a,p.y,p.r]))))}
-function analytics(){let ms=completed(),sum=0;return card("Analityka sezonu",table(["Mecz","Punkty narastająco","Posiadanie","Strzały celne","Rożne"],ms.map(m=>{sum+=({W:3,D:1,L:0})[result(m)];let s=stats(d.details[String(m.id)],d.teamId);return tr([m.homeTeam.name+" – "+m.awayTeam.name,sum,display("Possession",s.Possession),s["Shots on target"],s.Corners])})))}
-function render(){const crest=document.querySelector?.(".crest");if(crest){const t=rows().find(r=>r.team.id===d.teamId)?.team;if(t?.logo)crest.innerHTML=logo(t)}el("nav").innerHTML=tabs.map((t,i)=>'<button data-tab="'+i+'" aria-selected="'+(i===tab)+'">'+t+'</button>').join("");el("view").innerHTML=[dashboard,lastMatch,opponent,fixtures,standings,players,analytics][tab]();if(el("filter")){el("filter").value=filter;el("filter").onchange=e=>{filter=e.target.value;render()}}}
-document.addEventListener("click",e=>{let b=e.target.closest("button");if(!b||!d)return;if(b.dataset.tab!==undefined){tab=Number(b.dataset.tab);selected=null;render();window.scrollTo({top:0,behavior:"auto"});return}if(b.dataset.mode){mode=b.dataset.mode;render()}if(b.hasAttribute("data-back-matches")){selected=null;render();el("view").scrollIntoView({block:"start"});return}if(b.dataset.match){selected=Number(b.dataset.match);tab=3;render();const target=el("match-detail");if(target){target.focus({preventScroll:true});target.scrollIntoView({block:"start"})}}});
+
+/* Interactive tables only on the list/statistics tabs. */
+const gridStates=new Map();
+const collator=new Intl.Collator("pl",{numeric:true,sensitivity:"base"});
+let activeGrid=null;
+const normalizeSearch=v=>String(v??"").toLocaleLowerCase("pl").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ł/g,"l");
+const missing=v=>v==null||v===""||v==="—"||(typeof v==="number"&&!Number.isFinite(v));
+const numberOrNull=v=>missing(v)||!Number.isFinite(Number(v))?null:Number(v);
+function gridState(key){
+  if(!gridStates.has(key))gridStates.set(key,{query:"",filters:{},sort:null});
+  return gridStates.get(key);
+}
+function gridRows(g){
+  const s=gridState(g.key),query=normalizeSearch(s.query.trim());
+  let result=g.items.filter(r=>(!query||normalizeSearch(r.search).includes(query))&&g.filters.every(f=>!s.filters[f.key]||s.filters[f.key]==="all"||String(r.tags?.[f.key]??"")===s.filters[f.key]||(Array.isArray(r.tags?.[f.key])&&r.tags[f.key].includes(s.filters[f.key]))));
+  if(s.sort){
+    const {index,dir}=s.sort;
+    result.sort((a,b)=>{
+      const x=(a.sort||a.values)[index],y=(b.sort||b.values)[index];
+      if(missing(x)||missing(y))return missing(x)===missing(y)?0:missing(x)?1:-1;
+      return dir*(typeof x==="number"&&typeof y==="number"?x-y:collator.compare(String(x),String(y)));
+    });
+  }
+  return result;
+}
+function gridHead(g){
+  const s=gridState(g.key);
+  return g.columns.map((c,i)=>{
+    if(c.sortable===false)return '<th scope="col">'+esc(c.label)+'</th>';
+    const current=s.sort?.index===i,dir=current?s.sort.dir:0;
+    return '<th scope="col" aria-sort="'+(dir===1?"ascending":dir===-1?"descending":"none")+'"><button type="button" class="sort-head'+(current?" sorted":"")+'" data-grid-sort="'+i+'" title="'+esc(c.title||("Sortuj: "+c.label))+'">'+esc(c.label)+' <span aria-hidden="true">'+(dir===1?"↑":dir===-1?"↓":"↕")+'</span></button></th>';
+  }).join("");
+}
+function gridBody(g,items){
+  return items.length?items.map(r=>'<tr'+(r.cls?' class="'+esc(r.cls)+'"':'')+'>'+r.values.map((v,i)=>'<td>'+(r.cells?.[i]??esc(v))+'</td>').join("")+'</tr>').join(""):'<tr><td class="muted" colspan="'+g.columns.length+'">Brak wyników dla wybranych filtrów.</td></tr>';
+}
+function gridCount(g,items){return "Widoczne: "+items.length+" / "+g.items.length}
+function interactiveTable(key,columns,items,options={}){
+  const g={key,columns:columns.map(c=>typeof c==="string"?{label:c}:c),items,filters:options.filters||[]},s=gridState(key);
+  activeGrid=g;
+  const visible=gridRows(g);
+  return '<div class="grid-tools"><label class="grid-field"><span>'+esc(options.searchLabel||"Szukaj")+'</span><input type="search" data-grid-query placeholder="'+esc(options.placeholder||"Wpisz nazwę…")+'" value="'+esc(s.query)+'"></label>'+
+    g.filters.map(f=>'<label class="grid-field"><span>'+esc(f.label)+'</span><select data-grid-filter="'+esc(f.key)+'">'+f.options.map(([v,label])=>'<option value="'+esc(v)+'"'+((s.filters[f.key]||"all")===v?" selected":"")+'>'+esc(label)+'</option>').join("")+'</select></label>').join("")+
+    '<button type="button" class="grid-reset" data-grid-reset>Wyczyść filtry i sortowanie</button></div><p class="grid-hint"><span data-grid-count aria-live="polite">'+gridCount(g,visible)+'</span><span>Kliknij nagłówek, aby sortować.</span></p><div class="scroll"><table class="interactive-grid"><thead><tr data-grid-head>'+gridHead(g)+'</tr></thead><tbody data-grid-body>'+gridBody(g,visible)+'</tbody></table></div>';
+}
+function redrawGrid(updateHead=false,focusIndex=null){
+  if(!activeGrid)return;
+  const view=el("view"),visible=gridRows(activeGrid),body=view.querySelector("[data-grid-body]");
+  if(!body)return;
+  body.innerHTML=gridBody(activeGrid,visible);
+  view.querySelector("[data-grid-count]").textContent=gridCount(activeGrid,visible);
+  if(updateHead){
+    view.querySelector("[data-grid-head]").innerHTML=gridHead(activeGrid);
+    if(focusIndex!==null)view.querySelector('[data-grid-sort="'+focusIndex+'"]')?.focus({preventScroll:true});
+  }
+}
+const venueFilter={key:"venue",label:"Miejsce",options:[["all","Wszystkie"],["home","Dom"],["away","Wyjazd"]]};
+const resultFilter={key:"result",label:"Rezultat ŁKS",options:[["all","Wszystkie"],["W","Zwycięstwa"],["D","Remisy"],["L","Porażki"]]};
+const matchName=m=>m.homeTeam.name+" – "+m.awayTeam.name;
+const matchVenue=m=>m.homeTeam.id===d.teamId?"home":"away";
+
+function fixtures(){
+  if(selected!==null){const m=d.matches.find(m=>m.id===selected);if(m)return '<div class="controls"><button data-back-matches>← Wróć do terminarza</button></div><div id="match-detail" tabindex="-1">'+detail(m)+'</div>';selected=null}
+  const items=d.matches.map(m=>({values:[date(m.date),matchName(m),score(m)],sort:[Date.parse(m.date),matchName(m),null],cells:{1:'<button class="link" data-match="'+esc(m.id)+'">'+esc(matchName(m))+'</button>'},search:matchName(m),tags:{status:done(m)?"done":"future",venue:matchVenue(m),result:done(m)?result(m):""}}));
+  return card("Wyniki i terminarz",interactiveTable("fixtures",[{label:"Data",dir:1},{label:"Mecz",dir:1},{label:"Wynik",sortable:false}],items,{searchLabel:"Szukaj meczu",placeholder:"Nazwa drużyny…",filters:[{key:"status",label:"Status",options:[["all","Wszystkie"],["done","Zakończone"],["future","Pozostałe"]]},venueFilter,resultFilter]}));
+}
+function standings(){
+  let rs=rows().slice();const pts=r=>mode==="total"?r.points:3*r[mode].wins+r[mode].draws;
+  rs.sort((a,b)=>mode==="total"?a.position-b.position:pts(b)-pts(a)||(b[mode].scoredGoals-b[mode].receivedGoals)-(a[mode].scoredGoals-a[mode].receivedGoals)||b[mode].scoredGoals-a[mode].scoredGoals||a.team.name.localeCompare(b.team.name));
+  const items=rs.map((r,i)=>{const t=r[mode],position=mode==="total"?r.position:i+1,values=[position,r.team.name,t.games,t.wins,t.draws,t.loses,t.scoredGoals+":"+t.receivedGoals,t.scoredGoals-t.receivedGoals,pts(r)];return {values,sort:[position,r.team.name,t.games,t.wins,t.draws,t.loses,t.scoredGoals,t.scoredGoals-t.receivedGoals,pts(r)],cells:{1:logo(r.team)+esc(r.team.name)},search:r.team.name,cls:r.team.id===d.teamId?"lks":""}});
+  return card("Tabela I ligi",'<div class="controls">'+[["total","Ogólna"],["home","Domowa"],["away","Wyjazdowa"]].map(([k,v])=>'<button data-mode="'+k+'" class="'+(mode===k?"active":"")+'">'+v+'</button>').join("")+'</div><p class="muted">'+(mode==="total"?"Pozycje dostawcy":"Klasyfikacja własna: punkty, bilans i bramki")+' · BR: sortowanie według bramek zdobytych.</p>'+interactiveTable("standings",[{label:"#",dir:1},{label:"Drużyna",dir:1},"M","Z","R","P",{label:"BR",title:"Sortuj według bramek zdobytych"},"+/-","PKT"],items,{searchLabel:"Szukaj drużyny",placeholder:"Nazwa drużyny…"}));
+}
+function players(){let map=new Map(),covered=0;const add=(id,name,k)=>{if(!name)return;let key=id?"id:"+id:"name:"+name.toLowerCase();let p=map.get(key)||{name,g:0,a:0,y:0,r:0};if(name.length>p.name.length)p.name=name;p[k]++;map.set(key,p)};for(let m of completed()){let x=d.details[String(m.id)];if(!x?.events?.length)continue;covered++;for(let e of x.events){if(e.team.id!==d.teamId)continue;if(["Goal","Penalty"].includes(e.type)){add(e.playerId,e.player,"g");if(e.assist&&e.assistingPlayerId!==e.playerId)add(e.assistingPlayerId,e.assist,"a")}if(e.type==="Yellow Card")add(e.playerId,e.player,"y");if(e.type==="Red Card")add(e.playerId,e.player,"r")}}
+  const items=[...map.values()].sort((a,b)=>b.g-a.g||b.a-a.a||a.name.localeCompare(b.name)).map(p=>({values:[p.name,p.g,p.a,p.y,p.r],search:p.name,tags:{event:[...(p.g?["goals"]:[]),...(p.a?["assists"]:[]),...(p.y?["yellow"]:[]),...(p.r?["red"]:[])]}}));
+  return card("Zawodnicy ŁKS",'<p class="notice">Ranking z zarejestrowanych wydarzeń: '+covered+' / '+completed().length+' meczów. Nie zastępuje oficjalnych statystyk; brak pełnych składów i minut.</p>'+interactiveTable("players",[{label:"Zawodnik",dir:1},"Bramki","Asysty","ŻK","CK"],items,{searchLabel:"Szukaj zawodnika",placeholder:"Imię lub nazwisko…",filters:[{key:"event",label:"Zdarzenia",options:[["all","Wszyscy"],["goals","Strzelcy"],["assists","Asystujący"],["yellow","Żółte kartki"],["red","Czerwone kartki"]]}]}));
+}
+function analytics(){
+  let sum=0;
+  const items=completed().map(m=>{const r=result(m);sum+=({W:3,D:1,L:0})[r];const s=stats(d.details[String(m.id)],d.teamId);return {values:[matchName(m),sum,display("Possession",s.Possession),s["Shots on target"],s.Corners],sort:[matchName(m),sum,numberOrNull(s.Possession),numberOrNull(s["Shots on target"]),numberOrNull(s.Corners)],search:matchName(m),tags:{venue:matchVenue(m),result:r}}});
+  return card("Analityka sezonu",interactiveTable("analytics",[{label:"Mecz",dir:1},"Punkty narastająco","Posiadanie","Strzały celne","Rożne"],items,{searchLabel:"Szukaj meczu",placeholder:"Nazwa drużyny…",filters:[venueFilter,resultFilter]})+'<p class="muted">Punkty narastająco oznaczają stan po danym meczu w kolejności sezonu; sortowanie i filtrowanie nie zmieniają tych wartości.</p>');
+}
+function render(){activeGrid=null;const crest=document.querySelector?.(".crest");if(crest){const t=rows().find(r=>r.team.id===d.teamId)?.team;if(t?.logo)crest.innerHTML=logo(t)}el("nav").innerHTML=tabs.map((t,i)=>'<button data-tab="'+i+'" aria-selected="'+(i===tab)+'">'+t+'</button>').join("");el("view").innerHTML=[dashboard,lastMatch,opponent,fixtures,standings,players,analytics][tab]();}
+document.addEventListener("click",e=>{let b=e.target.closest("button");if(!b||!d)return;if(activeGrid&&b.hasAttribute("data-grid-sort")){const index=Number(b.dataset.gridSort),s=gridState(activeGrid.key);s.sort={index,dir:s.sort?.index===index?-s.sort.dir:(activeGrid.columns[index].dir||-1)};redrawGrid(true,index);return}if(activeGrid&&b.hasAttribute("data-grid-reset")){gridStates.delete(activeGrid.key);const view=el("view");view.querySelector("[data-grid-query]").value="";view.querySelectorAll("[data-grid-filter]").forEach(x=>x.value="all");redrawGrid(true);return}if(b.dataset.tab!==undefined){tab=Number(b.dataset.tab);selected=null;render();window.scrollTo({top:0,behavior:"auto"});return}if(b.dataset.mode){mode=b.dataset.mode;render()}if(b.hasAttribute("data-back-matches")){selected=null;render();el("view").scrollIntoView({block:"start"});return}if(b.dataset.match){selected=Number(b.dataset.match);tab=3;render();const target=el("match-detail");if(target){target.focus({preventScroll:true});target.scrollIntoView({block:"start"})}}});
+document.addEventListener("input",e=>{if(activeGrid&&e.target.matches("[data-grid-query]")){gridState(activeGrid.key).query=e.target.value;redrawGrid()}});
+document.addEventListener("change",e=>{if(activeGrid&&e.target.matches("[data-grid-filter]")){gridState(activeGrid.key).filters[e.target.dataset.gridFilter]=e.target.value;redrawGrid()}});
 (async()=>{try{let r=await fetch("data/highlightly.json",{cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);d=await r.json();el("status").textContent="Dane: Highlightly · Ostatnia aktualizacja: "+date(d.updated)+(d.warnings?.length?" · "+d.warnings.join("; "):"");render()}catch(e){el("status").textContent="Brak danych Highlightly. Uruchom aktualizację po skonfigurowaniu klucza.";console.error(e)}})();
