@@ -14,3 +14,6 @@ Rankingi zawodników są wyliczane z wydarzeń, nie zastępują oficjalnych stat
 
 ## Archiwum
 Gałąź archive-v1-creativesdev zawiera kompletną poprzednią wersję. Stare skrypty i dane w main nie są używane przez aktualne workflows. Nie uruchamiaj starych workflow z gałęzi archiwalnej.
+
+## Zużycie API
+[API_USAGE.md](API_USAGE.md) — aktualizowany automatycznie raport dzienny, miesięczny i historia uruchomień. Liczy próby zapytań kolektora; saldo RapidAPI pochodzi z ostatniego odczytu nagłówków. Raport nie jest publikowany w statycznej aplikacji. Repozytorium pozostaje publiczne.

@@ -1,7 +1,8 @@
 """Highlightly data collector; writes only after core validation."""
 import json, os, re
 from pathlib import Path
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
+from api_usage import record
 from urllib.request import Request, urlopen
 from urllib.parse import urlencode
 from urllib.error import HTTPError
@@ -14,12 +15,19 @@ TEAM=2977582
 LEAGUE=91841
 calls=0
 quota={}
+observed_quota={}
 def capture_quota(headers):
     limit=headers.get('x-ratelimit-requests-limit')
     remaining=headers.get('x-ratelimit-requests-remaining')
     quota.clear()
     if limit is not None and remaining is not None and limit.isdigit() and remaining.isdigit() and int(limit)==100 and 0<=int(remaining)<=100:
-        quota.update(limit=int(limit),remaining=int(remaining),observed_at=datetime.now(timezone.utc).isoformat())
+        now=datetime.now(timezone.utc)
+        quota.update(limit=int(limit),remaining=int(remaining),observed_at=now.isoformat())
+        reset=headers.get('x-ratelimit-requests-reset')
+        if reset and reset.isdigit() and int(reset)<=172800:
+            quota["reset_at"]=(now+timedelta(seconds=int(reset))).isoformat()
+        observed_quota.clear()
+        observed_quota.update(quota)
 def get(path, **params):
     global calls
     if calls>=35: raise RuntimeError("Run request budget exceeded")
@@ -101,8 +109,12 @@ def main():
     tmp.replace(OUT)
     print("Requests:",calls,"Finished:",len(done),"Details:",len(details))
 if __name__=="__main__":
+    started=datetime.now(timezone.utc).isoformat()
+    status="failure"
     try:
         main()
+        status="success"
     finally:
         print("API requests attempted:",calls,"Quota:",json.dumps(quota),flush=True)
+        record(calls, observed_quota.copy(), status, started)
 
