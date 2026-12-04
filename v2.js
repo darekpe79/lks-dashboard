@@ -61,16 +61,30 @@ function gridRows(g){
   }
   return result;
 }
+// Competition ranks are based on the full league, not just filtered rows.
+function gridRanking(g){
+  const sort=gridState(g.key).sort;
+  if(g.key!=="standings"||!sort||sort.index<2)return null;
+  const {index,dir}=sort;
+  const value=r=>numberOrNull((r.sort||r.values)[index]);
+  const all=g.items.filter(r=>value(r)!==null);
+  return new Map(g.items.map(r=>[r,value(r)===null?"—":1+all.filter(other=>dir*(value(other)-value(r))<0).length]));
+}
+function gridHint(g){
+  const sort=gridState(g.key).sort;
+  return gridRanking(g)?"Rank. = miejsce wg "+g.columns[sort.index].label+(sort.dir===1?" ↑":" ↓")+" (ex aequo, cała tabela).":"Kliknij nagłówek, aby sortować.";
+}
 function gridHead(g){
   const s=gridState(g.key);
-  return g.columns.map((c,i)=>{
+  return (gridRanking(g)?'<th scope="col" title="Miejsce w klasyfikacji według bieżącego sortowania">Rank.</th>':"")+g.columns.map((c,i)=>{
     if(c.sortable===false)return '<th scope="col">'+esc(c.label)+'</th>';
     const current=s.sort?.index===i,dir=current?s.sort.dir:0;
     return '<th scope="col" aria-sort="'+(dir===1?"ascending":dir===-1?"descending":"none")+'"><button type="button" class="sort-head'+(current?" sorted":"")+'" data-grid-sort="'+i+'" title="'+esc(c.title||("Sortuj: "+c.label))+'">'+esc(c.label)+' <span aria-hidden="true">'+(dir===1?"↑":dir===-1?"↓":"↕")+'</span></button></th>';
   }).join("");
 }
 function gridBody(g,items){
-  return items.length?items.map(r=>'<tr'+(r.cls?' class="'+esc(r.cls)+'"':'')+'>'+r.values.map((v,i)=>'<td>'+(r.cells?.[i]??esc(v))+'</td>').join("")+'</tr>').join(""):'<tr><td class="muted" colspan="'+g.columns.length+'">Brak wyników dla wybranych filtrów.</td></tr>';
+  const ranks=gridRanking(g);
+  return items.length?items.map(r=>'<tr'+(r.cls?' class="'+esc(r.cls)+'"':'')+'>'+(ranks?'<td>'+esc(ranks.get(r))+'</td>':"")+r.values.map((v,i)=>'<td>'+(r.cells?.[i]??esc(v))+'</td>').join("")+'</tr>').join(""):'<tr><td class="muted" colspan="'+(g.columns.length+(ranks?1:0))+'">Brak wyników dla wybranych filtrów.</td></tr>';
 }
 function gridCount(g,items){return "Widoczne: "+items.length+" / "+g.items.length}
 function interactiveTable(key,columns,items,options={}){
@@ -79,7 +93,7 @@ function interactiveTable(key,columns,items,options={}){
   const visible=gridRows(g);
   return '<div class="grid-tools"><label class="grid-field"><span>'+esc(options.searchLabel||"Szukaj")+'</span><input type="search" data-grid-query placeholder="'+esc(options.placeholder||"Wpisz nazwę…")+'" value="'+esc(s.query)+'"></label>'+
     g.filters.map(f=>'<label class="grid-field"><span>'+esc(f.label)+'</span><select data-grid-filter="'+esc(f.key)+'">'+f.options.map(([v,label])=>'<option value="'+esc(v)+'"'+((s.filters[f.key]||"all")===v?" selected":"")+'>'+esc(label)+'</option>').join("")+'</select></label>').join("")+
-    '<button type="button" class="grid-reset" data-grid-reset>Wyczyść filtry i sortowanie</button></div><p class="grid-hint"><span data-grid-count aria-live="polite">'+gridCount(g,visible)+'</span><span>Kliknij nagłówek, aby sortować.</span></p><div class="scroll"><table class="interactive-grid"><thead><tr data-grid-head>'+gridHead(g)+'</tr></thead><tbody data-grid-body>'+gridBody(g,visible)+'</tbody></table></div>';
+    '<button type="button" class="grid-reset" data-grid-reset>Wyczyść filtry i sortowanie</button></div><p class="grid-hint"><span data-grid-count aria-live="polite">'+gridCount(g,visible)+'</span><span data-grid-hint>'+esc(gridHint(g))+'</span></p><div class="scroll"><table class="interactive-grid"><thead><tr data-grid-head>'+gridHead(g)+'</tr></thead><tbody data-grid-body>'+gridBody(g,visible)+'</tbody></table></div>';
 }
 function redrawGrid(updateHead=false,focusIndex=null){
   if(!activeGrid)return;
@@ -87,6 +101,7 @@ function redrawGrid(updateHead=false,focusIndex=null){
   if(!body)return;
   body.innerHTML=gridBody(activeGrid,visible);
   view.querySelector("[data-grid-count]").textContent=gridCount(activeGrid,visible);
+  view.querySelector("[data-grid-hint]").textContent=gridHint(activeGrid);
   if(updateHead){
     view.querySelector("[data-grid-head]").innerHTML=gridHead(activeGrid);
     if(focusIndex!==null)view.querySelector('[data-grid-sort="'+focusIndex+'"]')?.focus({preventScroll:true});
@@ -106,7 +121,7 @@ function standings(){
   let rs=rows().slice();const pts=r=>mode==="total"?r.points:3*r[mode].wins+r[mode].draws;
   rs.sort((a,b)=>mode==="total"?a.position-b.position:pts(b)-pts(a)||(b[mode].scoredGoals-b[mode].receivedGoals)-(a[mode].scoredGoals-a[mode].receivedGoals)||b[mode].scoredGoals-a[mode].scoredGoals||a.team.name.localeCompare(b.team.name));
   const items=rs.map((r,i)=>{const t=r[mode],position=mode==="total"?r.position:i+1,values=[position,r.team.name,t.games,t.wins,t.draws,t.loses,t.scoredGoals,t.receivedGoals,t.scoredGoals-t.receivedGoals,pts(r)];return {values,sort:[position,r.team.name,t.games,t.wins,t.draws,t.loses,t.scoredGoals,t.receivedGoals,t.scoredGoals-t.receivedGoals,pts(r)],cells:{1:logo(r.team)+esc(r.team.name)},search:r.team.name,cls:r.team.id===d.teamId?"lks":""}});
-  return card("Tabela I ligi",'<div class="controls">'+[["total","Ogólna"],["home","Domowa"],["away","Wyjazdowa"]].map(([k,v])=>'<button data-mode="'+k+'" class="'+(mode===k?"active":"")+'">'+v+'</button>').join("")+'</div><p class="muted">'+(mode==="total"?"Pozycje dostawcy":"Klasyfikacja własna: punkty, bilans i bramki")+' · BZ: bramki zdobyte · BS: bramki stracone.</p>'+interactiveTable("standings",[{label:"#",dir:1},{label:"Drużyna",dir:1},"M","Z","R","P",{label:"BZ",title:"Sortuj według bramek zdobytych"},{label:"BS",title:"Sortuj według bramek straconych",dir:1},"+/-","PKT"],items,{searchLabel:"Szukaj drużyny",placeholder:"Nazwa drużyny…"}));
+  return card("Tabela I ligi",'<div class="controls">'+[["total","Ogólna"],["home","Domowa"],["away","Wyjazdowa"]].map(([k,v])=>'<button data-mode="'+k+'" class="'+(mode===k?"active":"")+'">'+v+'</button>').join("")+'</div><p class="muted">'+(mode==="total"?"Pozycje dostawcy":"Klasyfikacja własna: punkty, bilans i bramki")+' · BZ: bramki zdobyte · BS: bramki stracone.</p>'+interactiveTable("standings",[{label:"Poz.",dir:1,title:"Sortuj według pozycji w wybranej tabeli"},{label:"Drużyna",dir:1},"M","Z","R","P",{label:"BZ",title:"Sortuj według bramek zdobytych"},{label:"BS",title:"Sortuj według bramek straconych",dir:1},"+/-","PKT"],items,{searchLabel:"Szukaj drużyny",placeholder:"Nazwa drużyny…"}));
 }
 function players(){let map=new Map(),covered=0;const add=(id,name,k)=>{if(!name)return;let key=id?"id:"+id:"name:"+name.toLowerCase();let p=map.get(key)||{name,g:0,a:0,y:0,r:0};if(name.length>p.name.length)p.name=name;p[k]++;map.set(key,p)};for(let m of completed()){let x=d.details[String(m.id)];if(!x?.events?.length)continue;covered++;for(let e of x.events){if(e.team.id!==d.teamId)continue;if(["Goal","Penalty"].includes(e.type)){add(e.playerId,e.player,"g");if(e.assist&&e.assistingPlayerId!==e.playerId)add(e.assistingPlayerId,e.assist,"a")}if(e.type==="Yellow Card")add(e.playerId,e.player,"y");if(e.type==="Red Card")add(e.playerId,e.player,"r")}}
   const items=[...map.values()].sort((a,b)=>b.g-a.g||b.a-a.a||a.name.localeCompare(b.name)).map(p=>({values:[p.name,p.g,p.a,p.y,p.r],search:p.name,tags:{event:[...(p.g?["goals"]:[]),...(p.a?["assists"]:[]),...(p.y?["yellow"]:[]),...(p.r?["red"]:[])]}}));
