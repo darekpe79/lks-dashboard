@@ -4,6 +4,7 @@ from pathlib import Path
 from datetime import datetime, timezone
 from urllib.request import Request, urlopen
 from urllib.parse import urlencode
+from urllib.error import HTTPError
 
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/"data"/"highlightly.json"
@@ -12,12 +13,27 @@ SEASON=int(os.getenv("FOOTBALL_SEASON","2026"))
 TEAM=2977582
 LEAGUE=91841
 calls=0
+quota={}
+def capture_quota(headers):
+    limit=headers.get('x-ratelimit-requests-limit')
+    remaining=headers.get('x-ratelimit-requests-remaining')
+    quota.clear()
+    if limit is not None and remaining is not None and limit.isdigit() and remaining.isdigit() and int(limit)==100 and 0<=int(remaining)<=100:
+        quota.update(limit=int(limit),remaining=int(remaining),observed_at=datetime.now(timezone.utc).isoformat())
 def get(path, **params):
     global calls
     if calls>=35: raise RuntimeError("Run request budget exceeded")
+    if quota.get("remaining")==0: raise RuntimeError("RapidAPI quota exhausted")
     calls+=1
+    print(f"API request {calls}: {path}",flush=True)
     req=Request("https://"+HOST+path+("?"+urlencode(params) if params else ""), headers={"x-rapidapi-key":os.environ["HIGHLIGHTLY_API_KEY"],"x-rapidapi-host":HOST})
-    with urlopen(req, timeout=30) as r: return json.load(r)
+    try:
+        with urlopen(req, timeout=30) as r:
+            capture_quota(r.headers)
+            return json.load(r)
+    except HTTPError as e:
+        capture_quota(e.headers)
+        raise
 def matches(team):
     result={}
     for side in ("homeTeamId","awayTeamId"):
@@ -78,9 +94,15 @@ def main():
         try: opponent=matches(oid)
         except Exception: warnings.append("Brak aktualnej formy rywala")
     data={"provider":"Highlightly","season":SEASON,"teamId":TEAM,"leagueId":LEAGUE,"updated":datetime.now(timezone.utc).isoformat(),"standings":table,"matches":games,"details":details,"opponentMatches":opponent,"warnings":warnings}
+    data["apiUsage"]={"lastRunRequests":calls,"quota":quota.copy()}
     OUT.parent.mkdir(exist_ok=True)
     tmp=OUT.with_suffix(".tmp")
     tmp.write_text(json.dumps(data,ensure_ascii=False,indent=2),encoding="utf-8")
     tmp.replace(OUT)
     print("Requests:",calls,"Finished:",len(done),"Details:",len(details))
-if __name__=="__main__": main()
+if __name__=="__main__":
+    try:
+        main()
+    finally:
+        print("API requests attempted:",calls,"Quota:",json.dumps(quota),flush=True)
+
