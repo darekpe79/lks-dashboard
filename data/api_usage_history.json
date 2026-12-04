@@ -16,6 +16,21 @@
       "run_id": null
     },
     {
+      "id": "47355196839:2",
+      "started": "2026-12-04T21:08:19.796676+00:00",
+      "ended": "2026-12-04T21:08:22.656259+00:00",
+      "requests": 6,
+      "quota": {
+        "limit": 100,
+        "remaining": 50,
+        "observed_at": "2026-12-04T21:08:22.056559+00:00"
+      },
+      "status": "failure",
+      "trigger": "workflow_dispatch",
+      "run_id": "47355196839",
+      "note": "Odtworzono z logów próby 2: pobranie danych OK, git push odrzucony (fetch first). Czas rozpoczęcia przybliżony wg pierwszego zapytania."
+    },
+    {
       "id": "47425693965:1",
       "started": "2026-12-04T21:08:58.169911+00:00",
       "ended": "2026-12-04T21:09:00.132465+00:00",

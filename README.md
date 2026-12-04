@@ -4,7 +4,7 @@ Statyczna aplikacja GitHub Pages z danymi Highlightly (RapidAPI). Sezon 2026/27.
 
 ## Aktualizacja
 Sekret repozytorium: HIGHLIGHTLY_API_KEY. Nie umieszczaj klucza w JavaScript ani JSON.
-Workflow **Refresh ŁKS dashboard data** pobiera tabelę, mecze, szczegóły i formę rywala. Harmonogram: 07:17 i 13:13 codziennie, 22:30 w piątki, soboty i niedziele (Europe/Warsaw). Dane zakończonych meczów są buforowane. Limit lokalny: 35 zapytań na uruchomienie, nie jest to gwarancja dziennego limitu konta (100).
+Workflow **Refresh ŁKS dashboard data** pobiera tabelę, mecze, szczegóły i formę rywala. Harmonogram (Europe/Warsaw): 07:17 i 13:13 codziennie; dodatkowo 15:30, 17:30, 19:30, 21:00, 22:30 i 23:00 od piątku do poniedziałku. Ręczne odświeżanie: Run workflow na main, nie Re-run starego zadania. Checkout pobiera aktualny stan gałęzi. Dane zakończonych meczów są buforowane. Limit lokalny: 35 zapytań na uruchomienie, nie jest to gwarancja dziennego limitu konta (100).
 Workflow **Deploy dashboard to GitHub Pages** publikuje statyczny interfejs i ostatni zapisany snapshot.
 Błąd walidacji tabeli lub wyników zatrzymuje zapis. Braki szczegółów są sygnalizowane w danych.
 
