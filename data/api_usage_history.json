@@ -14,6 +14,21 @@
       "status": "snapshot",
       "trigger": "snapshot",
       "run_id": null
+    },
+    {
+      "id": "47425693965:1",
+      "started": "2026-12-04T21:08:58.169911+00:00",
+      "ended": "2026-12-04T21:09:00.132465+00:00",
+      "requests": 6,
+      "quota": {
+        "limit": 100,
+        "remaining": 44,
+        "observed_at": "2026-12-04T21:09:00.119904+00:00",
+        "reset_at": "2026-12-05T11:52:00.119904+00:00"
+      },
+      "status": "success",
+      "trigger": "workflow_dispatch",
+      "run_id": "47425693965"
     }
   ]
 }

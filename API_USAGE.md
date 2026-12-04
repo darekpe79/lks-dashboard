@@ -1,25 +1,40 @@
 # Highlightly — zużycie API
 
-Raport początkowy na podstawie ostatniego zapisanego snapshotu (04.12.2026, 15:33 czasu polskiego).
+Raport wygenerowany: **04.12.2026 22:09:00 CET**.
 
 ## Limit RapidAPI
 
-- Plan Basic: **100 zapytań na okres dzienny**. Brak wspólnej puli miesięcznej.
-- Ostatni odczyt: **56/100 pozostało**, 44 wykorzystano w okresie limitu.
-- Czas odczytu: 04.12.2026, 15:33 CET. Nie jest to odczyt na żywo.
-- Godzina resetu: niepotwierdzona.
+- Plan Basic: **100 zapytań na okres dzienny**. Nie ma wspólnej puli miesięcznej.
+- Ostatni odczyt: **44/100 pozostało**, 56 wykorzystano w okresie limitu.
+- Czas odczytu: 04.12.2026 22:09:00 CET. To nie jest odczyt na żywo między aktualizacjami.
+- Przewidywane odnowienie limitu wg nagłówka: 05.12.2026 12:52:00 CET.
 
 ## Statystyki naszego kolektora
 
-- Ostatnia aktualizacja: **6 zapytań**.
-- Grudzień 2026: **6 zarejestrowanych zapytań** (niepełna historia).
+- Dzisiaj (2026-12-04, czas polski): **12** zarejestrowanych prób zapytań.
+- Miesiąc 2026-12: **12** zarejestrowanych prób zapytań.
 - Teoretyczna pojemność 31 pełnych okresów dziennych: **3100**.
-- Po 4 grudnia pozostaje 27 dni kalendarzowych (orientacyjnie 2700 zapytań w kolejnych pełnych okresach, nie jest to saldo RapidAPI).
+- Po dzisiejszym dniu pozostaje 27 dni kalendarzowych (orientacyjnie 2700 zapytań w kolejnych pełnych okresach; nie jest to saldo RapidAPI).
 
-| Zakończenie (PL) | Zapytania | Pozostało wg API | Status |
-|---|---:|---:|---|
-| 04.12.2026 15:33 | 6 | 56/100 | Odtworzono ze snapshotu |
+Historia obejmuje zapisany snapshot z 04.12.2026 15:33:41 CET i kolejne zarejestrowane uruchomienia. Wcześniejsze zapytania, testy poza kolektorem i przerwane przed zapisem zadania nie są w pełni ujęte. Sumy liczą próby wysłania zapytania, nie gwarantują liczby rozliczonej przez dostawcę. Dni i miesiące grupujemy wg zakończenia uruchomienia w strefie Europe/Warsaw; okres dzienny RapidAPI może mieć inną godzinę resetu. Niewykorzystany limit nie przechodzi na kolejny okres.
 
-Wcześniejsze uruchomienia, testy poza kolektorem i zadania przerwane przed zapisem nie są w pełni ujęte. Kolejne zakończone aktualizacje będą automatycznie dopisywać historię i generować sumy dzienne oraz miesięczne, także przy błędzie pobierania (jeśli workflow zdoła zapisać raport). Dni grupujemy według czasu polskiego, który nie musi odpowiadać okresowi limitu RapidAPI.
+## Podsumowanie miesięcy
 
-Pełna historia: [data/api_usage_history.json](data/api_usage_history.json).
+| Miesiąc | Zarejestrowane zapytania |
+|---|---:|
+| 2026-12 | 12 |
+
+## Dni bieżącego miesiąca
+
+| Data | Zarejestrowane zapytania |
+|---|---:|
+| 2026-12-04 | 12 |
+
+## Ostatnie 30 uruchomień
+
+| Zakończenie (PL) | Zapytania | Pozostało wg API w tym uruchomieniu | Status | Tryb |
+|---|---:|---:|---|---|
+| 04.12.2026 22:09:00 CET | 6 | 44/100 | OK | [workflow_dispatch](https://github.com/darekpe79/lks-dashboard/actions/runs/47425693965) |
+| 04.12.2026 15:33:41 CET | 6 | 56/100 | Odtworzono ze snapshotu | snapshot |
+
+Pełna historia: [data/api_usage_history.json](data/api_usage_history.json). Raport aktualizuje się po każdej zakończonej aktualizacji, również nieudanej, jeśli workflow zdoła zapisać zmiany.
