@@ -5,6 +5,9 @@ on:
     branches: [main]
     paths:
       - "index.html"
+      - "v2.css"
+      - "v2.js"
+      - "data/highlightly.json"
       - "styles.css"
       - "app.js"
       - "data/dashboard.json"
@@ -42,15 +45,12 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Build dashboard data
-        run: python scripts/build_dashboard_stats.py
-
       - name: Prepare static site
         shell: bash
         run: |
           mkdir -p _site/data
-          cp index.html styles.css app.js _site/
-          cp data/dashboard.json _site/data/
+          cp index.html v2.css v2.js _site/
+          cp data/highlightly.json _site/data/
           touch _site/.nojekyll
 
       - name: Upload Pages artifact
