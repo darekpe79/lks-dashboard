@@ -52,7 +52,6 @@ jobs:
           cp v2.css "_site/v2-${css_hash}.css"
           cp v2.js v2.css _site/
           sed -i "s/v2\.js/v2-${js_hash}.js/g; s/v2\.css/v2-${css_hash}.css/g" _site/index.html
-          sed -i "s@DASHBOARD / 02@DASHBOARD / 02 · ${GITHUB_SHA:0:7}@" _site/index.html
           cp data/highlightly.json _site/data/
           touch _site/.nojekyll
 
