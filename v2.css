@@ -40,3 +40,7 @@
 .analytics-chart text{font:11px system-ui,sans-serif;fill:currentColor}
 .analytics-note{line-height:1.55}
 @media(max-width:600px){.analytics-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.analytics-tabs button{padding:9px 5px}.analytics-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.analytics-kpis .kpi:last-child{grid-column:span 2}}
+
+/* Compact analytics filters without a redundant team search. */
+.grid-tools.no-search .grid-field{flex:1 1 135px}
+@media(max-width:600px){.grid-tools.no-search .grid-field{flex:1 1 0;min-width:0}}
