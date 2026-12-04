@@ -102,6 +102,7 @@ function redrawGrid(updateHead=false,focusIndex=null){
   body.innerHTML=gridBody(activeGrid,visible);
   view.querySelector("[data-grid-count]").textContent=gridCount(activeGrid,visible);
   view.querySelector("[data-grid-hint]").textContent=gridHint(activeGrid);
+  if(activeGrid.key.startsWith("analytics-")&&el("analytics-extras"))el("analytics-extras").innerHTML=analyticsExtras(visible);
   if(updateHead){
     view.querySelector("[data-grid-head]").innerHTML=gridHead(activeGrid);
     if(focusIndex!==null)view.querySelector('[data-grid-sort="'+focusIndex+'"]')?.focus({preventScroll:true});
@@ -127,13 +128,116 @@ function players(){let map=new Map(),covered=0;const add=(id,name,k)=>{if(!name)
   const items=[...map.values()].sort((a,b)=>b.g-a.g||b.a-a.a||a.name.localeCompare(b.name)).map(p=>({values:[p.name,p.g,p.a,p.y,p.r],search:p.name,tags:{event:[...(p.g?["goals"]:[]),...(p.a?["assists"]:[]),...(p.y?["yellow"]:[]),...(p.r?["red"]:[])]}}));
   return card("Zawodnicy ŁKS",'<p class="notice">Ranking z zarejestrowanych wydarzeń: '+covered+' / '+completed().length+' meczów. Nie zastępuje oficjalnych statystyk; brak pełnych składów i minut.</p>'+interactiveTable("players",[{label:"Zawodnik",dir:1},"Bramki","Asysty","ŻK","CK"],items,{searchLabel:"Szukaj zawodnika",placeholder:"Imię lub nazwisko…",filters:[{key:"event",label:"Zdarzenia",options:[["all","Wszyscy"],["goals","Strzelcy"],["assists","Asystujący"],["yellow","Żółte kartki"],["red","Czerwone kartki"]]}]}));
 }
+/* Season analytics: all measurements are derived from the existing snapshot. */
+let analyticsMode="overview";
+const analyticsModes=[["overview","Ogólne"],["attack","Atak"],["defense","Obrona"],["discipline","Dyscyplina"]];
+const metric=(key,label,unit="",dir=-1)=>({key,label,unit,dir});
+const analyticsMetrics={
+  overview:[metric("points","Punkty"),metric("cumulative","Pkt narastająco"),metric("gf","BZ"),metric("ga","BS","",1),metric("gd","Bilans"),metric("Possession","Posiadanie","%")],
+  attack:[metric("gf","Bramki"),metric("Attacks","Ataki"),metric("Shots on target","Strzały celne"),metric("Shots off target","Strzały niecelne"),metric("Blocked shots","Strzały zablokowane"),metric("Shots accuracy","Celność","%"),metric("Corners","Rożne"),metric("Offsides","Spalone")],
+  defense:[metric("ga","Bramki stracone","",1),metric("clean","Czyste konto"),metric("opp:Shots on target","Celne rywala","",1),metric("opp:Shots off target","Niecelne rywala"),metric("opp:Blocked shots","Zablokowane rywala"),metric("opp:Attacks","Ataki rywala","",1),metric("opp:Possession","Posiadanie rywala","%",1),metric("opp:Corners","Rożne rywala","",1),metric("Goal Kicks","Wykopy od bramki")],
+  discipline:[metric("Yellow cards","Żółte kartki","",1),metric("Red cards","Czerwone kartki","",1),metric("Offsides","Spalone","",1),metric("Free Kicks","Rzuty wolne"),metric("Throw-Ins","Auty"),metric("opp:Yellow cards","ŻK rywala"),metric("opp:Red cards","CK rywala")]
+};
+const analyticsComparisons={
+  overview:[metric("gf","Bramki"),metric("Possession","Posiadanie","%"),metric("Shots on target","Strzały celne"),metric("Corners","Rożne")],
+  attack:[metric("gf","Bramki"),...analyticsMetrics.attack.filter(m=>m.key!=="gf")],
+  defense:[metric("opp:Shots on target","Strzały celne"),metric("opp:Shots off target","Strzały niecelne"),metric("opp:Attacks","Ataki"),metric("opp:Possession","Posiadanie","%"),metric("opp:Corners","Rożne"),metric("Goal Kicks","Wykopy od bramki")],
+  discipline:[metric("Yellow cards","Żółte kartki"),metric("Red cards","Czerwone kartki"),metric("Offsides","Spalone"),metric("Free Kicks","Rzuty wolne"),metric("Throw-Ins","Auty")]
+};
+const analyticsFmt=(v,unit="",digits=0)=>v==null?"—":Number(v).toLocaleString("pl-PL",{maximumFractionDigits:digits})+unit;
+function analyticsRecords(){
+  let cumulative=0;
+  return completed().slice().sort((a,b)=>Date.parse(a.date)-Date.parse(b.date)).map((m,i)=>{
+    const home=matchVenue(m)==="home",opp=home?m.awayTeam:m.homeTeam,x=d.details[String(m.id)],r=result(m);
+    let [gf,ga]=score(m).split("-").map(Number);
+    if(!home)[gf,ga]=[ga,gf];
+    const points=({W:3,D:1,L:0})[r];
+    cumulative+=points;
+    const values={gf,ga,gd:gf-ga,points,cumulative,clean:ga===0?1:0};
+    for(const [prefix,s] of [["",stats(x,d.teamId)],["opp:",stats(x,opp.id)]]){
+      for(const key of Object.keys(labels)){
+        const v=numberOrNull(s[key]);
+        values[prefix+key]=v===null?null:["Possession","Shots accuracy"].includes(key)?v*100:v;
+      }
+    }
+    return {match:m,index:i+1,opp:opp.name,home,values,tags:{venue:home?"home":"away",result:r}};
+  });
+}
+function analyticsMean(records,key){
+  const values=records.map(r=>r.values[key]).filter(v=>v!=null&&Number.isFinite(v));
+  return {value:values.length?values.reduce((a,b)=>a+b,0)/values.length:null,n:values.length};
+}
+const analyticsSum=(records,key)=>records.reduce((a,r)=>a+r.values[key],0);
+function analyticsMeanCell(records,m){
+  const a=analyticsMean(records,m.key);
+  return analyticsFmt(a.value,m.unit,2)+(a.n!==records.length&&records.length?" ("+a.n+"/"+records.length+")":"");
+}
+function analyticsOpponentKey(key){
+  if(key==="gf")return "ga";
+  if(key==="ga")return "gf";
+  return key.startsWith("opp:")?key.slice(4):"opp:"+key;
+}
+function analyticsSummary(records){
+  if(!records.length)return '<p class="muted">Brak meczów spełniających filtry.</p>';
+  const n=records.length,home=records.filter(r=>r.home),away=records.filter(r=>!r.home);
+  const own=analyticsMetrics[analyticsMode].filter(m=>m.key!=="cumulative");
+  const totals=[["Mecze",n],["Punkty",analyticsSum(records,"points")],["Pkt / mecz",analyticsFmt(analyticsSum(records,"points")/n,"",2)],["Bramki",analyticsSum(records,"gf")+":"+analyticsSum(records,"ga")],["Czyste konta",analyticsSum(records,"clean")]];
+  const kpis='<div class="analytics-kpis">'+totals.map(([k,v])=>'<div class="kpi"><small>'+esc(k)+'</small><b>'+esc(v)+'</b></div>').join("")+'</div>';
+  const homeAway=table(["Średnia / mecz","Wszystkie ("+n+")","Dom ("+home.length+")","Wyjazd ("+away.length+")"],own.map(m=>tr([m.key==="clean"?"Czyste konta / mecz":m.label,analyticsMeanCell(records,m),analyticsMeanCell(home,m),analyticsMeanCell(away,m)])));
+  const compare=table(["Średnia / mecz","ŁKS","Rywale"],analyticsComparisons[analyticsMode].map(m=>{
+    const key=m.key.startsWith("opp:")?m.key.slice(4):m.key;
+    return tr([m.label,analyticsMeanCell(records,{...m,key}),analyticsMeanCell(records,{...m,key:analyticsOpponentKey(key)})]);
+  }));
+  return kpis+grid(card("Dom i wyjazd",homeAway),card("ŁKS a przeciwnicy",compare))+'<p class="muted analytics-note">Średnie arytmetyczne z meczów z dostępnymi danymi. Gdy nie wszystkie mecze mają daną statystykę, podajemy pokrycie (np. 13/16). Brak danych nie jest zerem. Porównanie dotyczy rozegranych spotkań ŁKS, nie całej ligi.</p>';
+}
+const analyticsCharts={
+  overview:[{title:"Punkty narastająco w sezonie",series:[["cumulative","Punkty","#c60925"]],kind:"line"},{title:"Bramki zdobyte i stracone",series:[["gf","Zdobyte","#c60925"],["ga","Stracone","#566d8b"]]},{title:"Posiadanie piłki",unit:"%",series:[["Possession","ŁKS","#c60925"],["opp:Possession","Rywal","#566d8b"]],kind:"line"}],
+  attack:[{title:"Strzały celne i niecelne",series:[["Shots on target","Celne","#c60925"],["Shots off target","Niecelne","#566d8b"]]},{title:"Celność strzałów",unit:"%",series:[["Shots accuracy","ŁKS","#c60925"],["opp:Shots accuracy","Rywal","#566d8b"]],kind:"line"},{title:"Rzuty rożne",series:[["Corners","ŁKS","#c60925"],["opp:Corners","Rywal","#566d8b"]]}],
+  defense:[{title:"Strzały celne przeciwników",series:[["opp:Shots on target","Rywal","#566d8b"]]},{title:"Bramki stracone",series:[["ga","Stracone","#566d8b"]]},{title:"Posiadanie piłki przeciwników",unit:"%",series:[["opp:Possession","Rywal","#566d8b"]],kind:"line"}],
+  discipline:[{title:"Żółte kartki",series:[["Yellow cards","ŁKS","#c60925"],["opp:Yellow cards","Rywal","#566d8b"]]},{title:"Czerwone kartki",series:[["Red cards","ŁKS","#c60925"],["opp:Red cards","Rywal","#566d8b"]]},{title:"Rzuty wolne",series:[["Free Kicks","ŁKS","#c60925"],["opp:Free Kicks","Rywal","#566d8b"]]}]
+};
+function analyticsChart(records,c){
+  if(!records.length)return "";
+  const available=records.flatMap(r=>c.series.map(([key])=>r.values[key])).filter(v=>v!=null&&Number.isFinite(v));
+  if(!available.length)return card(c.title,'<p class="muted">Brak danych.</p>');
+  const W=Math.max(360,records.length*30+52),H=190,L=38,R=10,T=12,B=32,plotW=W-L-R,plotH=H-T-B;
+  const max=c.unit==="%"?100:Math.max(1,...available);
+  const top=c.unit==="%"?100:Math.max(4,Math.ceil(max/4)*4);
+  const y=v=>T+plotH*(1-v/top);
+  const step=plotW/records.length,px=i=>L+step*(i+.5);
+  let svg='<svg class="analytics-chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(c.title)+'">';
+  for(let i=0;i<=4;i++){const v=top*i/4,yy=y(v);svg+='<path d="M'+L+' '+yy+' H'+(W-R)+'" stroke="#e4e6eb"/><text x="'+(L-5)+'" y="'+(yy+4)+'" text-anchor="end">'+analyticsFmt(v,c.unit||"",1)+'</text>'}
+  records.forEach((r,i)=>{svg+='<text x="'+px(i)+'" y="'+(H-10)+'" text-anchor="middle">'+r.index+'</text>'});
+  c.series.forEach(([key,label,color],j)=>{
+    let prev=null;
+    records.forEach((r,i)=>{
+      const v=r.values[key];if(v==null||!Number.isFinite(v)){prev=null;return}
+      const x=px(i),yy=y(v),tip=esc(r.opp+" · "+label+": "+analyticsFmt(v,c.unit||"",2));
+      if(c.kind==="line"){
+        if(prev)svg+='<path d="M'+prev.x+' '+prev.y+' L'+x+' '+yy+'" fill="none" stroke="'+color+'" stroke-width="2"/>';
+        svg+='<circle cx="'+x+'" cy="'+yy+'" r="3" fill="'+color+'"><title>'+tip+'</title></circle>';prev={x,y:yy};
+      }else{
+        const bw=Math.min(13,step*.76/c.series.length),bx=x+(j-c.series.length/2)*bw;
+        svg+='<rect x="'+bx+'" y="'+(v===0?yy-1:yy)+'" width="'+Math.max(1,bw-1)+'" height="'+Math.max(1,y(0)-yy)+'" fill="'+color+'" rx="1"><title>'+tip+'</title></rect>';
+      }
+    });
+  });
+  svg+='</svg>';
+  return card(c.title,'<div class="analytics-chart-scroll">'+svg+'</div><div class="chart-legend">'+c.series.map(([,label,color])=>'<span><i style="background:'+color+'"></i>'+esc(label)+'</span>').join("")+'</div><p class="muted">Oś X: numer rozegranego meczu w sezonie (chronologicznie). Najedź na słupek lub punkt, aby odczytać wartość.</p>');
+}
+function analyticsExtras(items){
+  const records=items.map(x=>x.record).sort((a,b)=>a.index-b.index);
+  return analyticsSummary(records)+(records.length?'<div class="analytics-charts">'+analyticsCharts[analyticsMode].map(c=>analyticsChart(records,c)).join("")+'</div>':"");
+}
 function analytics(){
-  let sum=0;
-  const items=completed().map(m=>{const r=result(m);sum+=({W:3,D:1,L:0})[r];const s=stats(d.details[String(m.id)],d.teamId);return {values:[matchName(m),sum,display("Possession",s.Possession),s["Shots on target"],s.Corners],sort:[matchName(m),sum,numberOrNull(s.Possession),numberOrNull(s["Shots on target"]),numberOrNull(s.Corners)],search:matchName(m),tags:{venue:matchVenue(m),result:r}}});
-  return card("Analityka sezonu",interactiveTable("analytics",[{label:"Mecz",dir:1},"Punkty narastająco","Posiadanie","Strzały celne","Rożne"],items,{searchLabel:"Szukaj meczu",placeholder:"Nazwa drużyny…",filters:[venueFilter,resultFilter]})+'<p class="muted">Punkty narastająco oznaczają stan po danym meczu w kolejności sezonu; sortowanie i filtrowanie nie zmieniają tych wartości.</p>');
+  const columns=analyticsMetrics[analyticsMode],records=analyticsRecords();
+  const items=records.map(r=>({record:r,values:[r.index,shortDate(r.match.date),matchName(r.match),score(r.match),...columns.map(m=>analyticsFmt(r.values[m.key],m.unit,m.unit==="%"?1:0))],sort:[r.index,Date.parse(r.match.date),matchName(r.match),null,...columns.map(m=>r.values[m.key])],cells:{2:'<button class="link" data-match="'+esc(r.match.id)+'">'+esc(matchName(r.match))+'</button>'},search:matchName(r.match),tags:r.tags}));
+  const controls='<div class="controls analytics-tabs">'+analyticsModes.map(([k,v])=>'<button type="button" data-analytics-mode="'+k+'" class="'+(analyticsMode===k?"active":"")+'" aria-pressed="'+(analyticsMode===k)+'">'+v+'</button>').join("")+'</div>';
+  const tabular=interactiveTable("analytics-"+analyticsMode,[{label:"Mecz nr",dir:1},{label:"Data",dir:1},{label:"Spotkanie",dir:1},{label:"Wynik",sortable:false},...columns.map(m=>({label:m.label,dir:m.dir}))],items,{searchLabel:"Szukaj meczu",placeholder:"Nazwa drużyny…",filters:[venueFilter,resultFilter]});
+  return card("Analityka sezonu",controls+tabular+'<p class="muted">BZ / BS: bramki zdobyte / stracone przez ŁKS. Punkty narastająco to stan po danym meczu całego sezonu, niezależnie od filtrów. Wynik w kolejności gospodarz – gość.</p>')+'<section id="analytics-extras">'+analyticsExtras(gridRows(activeGrid))+'</section>';
 }
 function render(){activeGrid=null;const crest=document.querySelector?.(".crest");if(crest){const t=rows().find(r=>r.team.id===d.teamId)?.team;if(t?.logo)crest.innerHTML=logo(t)}el("nav").innerHTML=tabs.map((t,i)=>'<button data-tab="'+i+'" aria-selected="'+(i===tab)+'">'+t+'</button>').join("");el("view").innerHTML=[dashboard,lastMatch,opponent,fixtures,standings,players,analytics][tab]();}
-document.addEventListener("click",e=>{let b=e.target.closest("button");if(!b||!d)return;if(activeGrid&&b.hasAttribute("data-grid-sort")){const index=Number(b.dataset.gridSort),s=gridState(activeGrid.key);s.sort={index,dir:s.sort?.index===index?-s.sort.dir:(activeGrid.columns[index].dir||-1)};redrawGrid(true,index);return}if(activeGrid&&b.hasAttribute("data-grid-reset")){gridStates.delete(activeGrid.key);const view=el("view");view.querySelector("[data-grid-query]").value="";view.querySelectorAll("[data-grid-filter]").forEach(x=>x.value="all");redrawGrid(true);return}if(b.dataset.tab!==undefined){tab=Number(b.dataset.tab);selected=null;render();window.scrollTo({top:0,behavior:"auto"});return}if(b.dataset.mode){mode=b.dataset.mode;render()}if(b.hasAttribute("data-back-matches")){selected=null;render();el("view").scrollIntoView({block:"start"});return}if(b.dataset.match){selected=Number(b.dataset.match);tab=3;render();const target=el("match-detail");if(target){target.focus({preventScroll:true});target.scrollIntoView({block:"start"})}}});
+document.addEventListener("click",e=>{let b=e.target.closest("button");if(!b||!d)return;if(b.dataset.analyticsMode&&analyticsModes.some(([k])=>k===b.dataset.analyticsMode)){const before=gridState("analytics-"+analyticsMode);analyticsMode=b.dataset.analyticsMode;const after=gridState("analytics-"+analyticsMode);after.query=before.query;after.filters={...before.filters};render();return}if(activeGrid&&b.hasAttribute("data-grid-sort")){const index=Number(b.dataset.gridSort),s=gridState(activeGrid.key);s.sort={index,dir:s.sort?.index===index?-s.sort.dir:(activeGrid.columns[index].dir||-1)};redrawGrid(true,index);return}if(activeGrid&&b.hasAttribute("data-grid-reset")){gridStates.delete(activeGrid.key);const view=el("view");view.querySelector("[data-grid-query]").value="";view.querySelectorAll("[data-grid-filter]").forEach(x=>x.value="all");redrawGrid(true);return}if(b.dataset.tab!==undefined){tab=Number(b.dataset.tab);selected=null;render();window.scrollTo({top:0,behavior:"auto"});return}if(b.dataset.mode){mode=b.dataset.mode;render()}if(b.hasAttribute("data-back-matches")){selected=null;render();el("view").scrollIntoView({block:"start"});return}if(b.dataset.match){selected=Number(b.dataset.match);tab=3;render();const target=el("match-detail");if(target){target.focus({preventScroll:true});target.scrollIntoView({block:"start"})}}});
 document.addEventListener("input",e=>{if(activeGrid&&e.target.matches("[data-grid-query]")){gridState(activeGrid.key).query=e.target.value;redrawGrid()}});
 document.addEventListener("change",e=>{if(activeGrid&&e.target.matches("[data-grid-filter]")){gridState(activeGrid.key).filters[e.target.dataset.gridFilter]=e.target.value;redrawGrid()}});
 (async()=>{try{let r=await fetch("data/highlightly.json",{cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);d=await r.json();el("status").textContent="Dane: Highlightly · Ostatnia aktualizacja: "+date(d.updated)+(d.warnings?.length?" · "+d.warnings.join("; "):"");render()}catch(e){el("status").textContent="Brak danych Highlightly. Uruchom aktualizację po skonfigurowaniu klucza.";console.error(e)}})();
