@@ -3,7 +3,7 @@
   "season": 2026,
   "teamId": 2977582,
   "leagueId": 91841,
-  "updated": "2026-12-04T21:09:00.120397+00:00",
+  "updated": "2026-12-05T02:59:25.722765+00:00",
   "standings": {
     "groups": [
       {
@@ -144,11 +144,11 @@
           {
             "away": {
               "wins": 2,
-              "draws": 1,
-              "games": 8,
+              "draws": 2,
+              "games": 9,
               "loses": 5,
-              "scoredGoals": 6,
-              "receivedGoals": 13
+              "scoredGoals": 8,
+              "receivedGoals": 15
             },
             "home": {
               "wins": 5,
@@ -168,8 +168,8 @@
               "draws": 4,
               "games": 17,
               "loses": 6,
-              "scoredGoals": 25,
-              "receivedGoals": 21
+              "scoredGoals": 26,
+              "receivedGoals": 22
             },
             "points": 25,
             "position": 5
@@ -284,11 +284,11 @@
             },
             "home": {
               "wins": 3,
-              "draws": 4,
-              "games": 8,
+              "draws": 5,
+              "games": 9,
               "loses": 1,
-              "scoredGoals": 15,
-              "receivedGoals": 10
+              "scoredGoals": 17,
+              "receivedGoals": 12
             },
             "team": {
               "id": 2973327,
@@ -300,8 +300,8 @@
               "draws": 6,
               "games": 17,
               "loses": 5,
-              "scoredGoals": 24,
-              "receivedGoals": 31
+              "scoredGoals": 25,
+              "receivedGoals": 32
             },
             "points": 24,
             "position": 9
@@ -12474,9 +12474,9 @@
     "lastRunRequests": 6,
     "quota": {
       "limit": 100,
-      "remaining": 44,
-      "observed_at": "2026-12-04T21:09:00.119904+00:00",
-      "reset_at": "2026-12-05T11:52:00.119904+00:00"
+      "remaining": 38,
+      "observed_at": "2026-12-05T02:59:25.722378+00:00",
+      "reset_at": "2026-12-05T11:52:00.722378+00:00"
     }
   }
 }
