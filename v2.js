@@ -3,6 +3,43 @@ const esc=v=>String(v??"—").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">"
 const date=v=>v?new Date(v).toLocaleString("pl-PL",{timeZone:"Europe/Warsaw",day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}):"—";
 let d,tab=0,mode="total",selected=null;
 const tabs=["Pulpit","Ostatni mecz","Najbliższy mecz","Terminarz","Tabela","Kadra","Analityka"];
+
+/* Client-side routing; GitHub project Pages uses hash URLs. */
+const routePaths=["/","/ostatni-mecz","/najblizszy-mecz","/terminarz","/tabela","/kadra","/analityka"];
+const hashRoutes=location.hostname.endsWith(".github.io");
+const appBase=new URL(document.baseURI).pathname;
+let routeMissing=false;
+function routeHref(index,matchId=null){
+  const path=matchId==null?routePaths[index]:"/mecz/"+matchId;
+  return hashRoutes?appBase+(path==="/"?"":"#"+path):appBase+path.slice(1);
+}
+function readRoute(loc=location){
+  let path=hashRoutes?(loc.hash.slice(1)||"/"):"/"+loc.pathname.slice(appBase.length);
+  path=path.replace(/\/+$/,"")||"/";
+  if(path==="/index.html")path="/";
+  const index=routePaths.indexOf(path);
+  if(index>=0)return {index,matchId:null,missing:false};
+  const match=path.match(/^\/mecz\/([1-9]\d*)$/);
+  if(match&&Number.isSafeInteger(Number(match[1])))return {index:3,matchId:Number(match[1]),missing:false};
+  return {index:0,matchId:null,missing:true};
+}
+function loadRoute(){
+  const r=readRoute();
+  tab=r.index;selected=r.matchId;routeMissing=r.missing;
+  render();
+}
+function navigate(index,matchId=null){
+  if(!routePaths[index])return;
+  const href=routeHref(index,matchId);
+  if(routeMissing||tab!==index||selected!==matchId)history.pushState(null,"",href);
+  tab=index;selected=matchId;routeMissing=false;
+  render();
+  window.scrollTo({top:0,behavior:"auto"});
+}
+function unavailableRoute(message){
+  return card("Nie znaleziono",'<p>'+esc(message)+'</p><button class="link" data-tab="0">Wróć do pulpitu →</button><button class="link" data-tab="3">Przejdź do terminarza →</button>');
+}
+
 const card=(title,body)=>'<article class="card"><h2>'+esc(title)+'</h2>'+body+'</article>';
 const grid=(...s)=>'<div class="grid">'+s.join("")+'</div>';
 const table=(heads,rows)=>'<div class="scroll"><table><thead><tr>'+heads.map(h=>'<th>'+esc(h)+'</th>').join("")+'</tr></thead><tbody>'+rows.join("")+'</tbody></table></div>';
@@ -458,8 +495,16 @@ function analytics(){
   const tabular=interactiveTable("analytics-"+analyticsMode,[{label:"Mecz nr",dir:1},{label:"Data",dir:1},{label:"Spotkanie",dir:1},{label:"Wynik",sortable:false},...columns.map(m=>({label:m.label,dir:m.dir}))],items,{search:false,filters:[venueFilter,resultFilter]});
   return card("Analityka sezonu",controls+tabular+'<p class="muted">BZ / BS: bramki zdobyte / stracone przez ŁKS. Punkty narastająco to stan po danym meczu całego sezonu, niezależnie od filtrów. Wynik w kolejności gospodarz – gość.</p>')+'<section id="analytics-extras">'+analyticsExtras(gridRows(activeGrid))+'</section>';
 }
-function render(){activeGrid=null;const crest=document.querySelector?.(".crest");if(crest){const t=rows().find(r=>r.team.id===d.teamId)?.team;if(t?.logo)crest.innerHTML=logo(t)}el("nav").innerHTML=tabs.map((t,i)=>'<button data-tab="'+i+'" aria-selected="'+(i===tab)+'">'+t+'</button>').join("");el("view").innerHTML=[dashboard,lastMatch,opponent,fixtures,standings,squad,analytics][tab]();}
-document.addEventListener("click",e=>{let b=e.target.closest("button");if(!b||!d)return;if(b.dataset.analyticsMode&&analyticsModes.some(([k])=>k===b.dataset.analyticsMode)){const before=gridState("analytics-"+analyticsMode);analyticsMode=b.dataset.analyticsMode;const after=gridState("analytics-"+analyticsMode);after.query=before.query;after.filters={...before.filters};render();return}if(activeGrid&&b.hasAttribute("data-grid-sort")){const index=Number(b.dataset.gridSort),s=gridState(activeGrid.key);s.sort={index,dir:s.sort?.index===index?-s.sort.dir:(activeGrid.columns[index].dir||-1)};redrawGrid(true,index);return}if(activeGrid&&b.hasAttribute("data-grid-reset")){gridStates.delete(activeGrid.key);const view=el("view");const search=view.querySelector("[data-grid-query]");if(search)search.value="";view.querySelectorAll("[data-grid-filter]").forEach(x=>x.value="all");redrawGrid(true);return}if(b.dataset.tab!==undefined){tab=Number(b.dataset.tab);selected=null;render();window.scrollTo({top:0,behavior:"auto"});return}if(b.dataset.mode){mode=b.dataset.mode;render()}if(b.hasAttribute("data-back-matches")){selected=null;render();el("view").scrollIntoView({block:"start"});return}if(b.dataset.match){selected=Number(b.dataset.match);tab=3;render();const target=el("match-detail");if(target){target.focus({preventScroll:true});target.scrollIntoView({block:"start"})}}});
+function render(){
+  activeGrid=null;
+  const crest=document.querySelector?.(".crest");if(crest){const t=rows().find(r=>r.team.id===d.teamId)?.team;if(t?.logo)crest.innerHTML=logo(t)}
+  el("nav").innerHTML=tabs.map((t,i)=>'<a href="'+esc(routeHref(i))+'" data-tab="'+i+'"'+(!routeMissing&&i===tab?' aria-current="page"':'')+'>'+esc(t)+'</a>').join("");
+  const match=selected==null?null:d.matches.find(m=>m.id===selected);
+  document.title=(routeMissing||selected!=null&&!match?"Nie znaleziono":match?matchName(match):tabs[tab])+" · ŁKS Stats";
+  el("view").innerHTML=routeMissing?unavailableRoute("Taki adres nie istnieje."):selected!=null&&!match?unavailableRoute("Tego meczu nie ma w zapisanym terminarzu ŁKS."):[dashboard,lastMatch,opponent,fixtures,standings,squad,analytics][tab]();
+}
+window.addEventListener("popstate",()=>{if(d){loadRoute();window.scrollTo({top:0,behavior:"auto"})}});
+document.addEventListener("click",e=>{let b=e.target.closest("button, a[data-tab]");if(!b||!d)return;if(b.tagName==="A"){if(e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.defaultPrevented)return;e.preventDefault();}if(b.dataset.analyticsMode&&analyticsModes.some(([k])=>k===b.dataset.analyticsMode)){const before=gridState("analytics-"+analyticsMode);analyticsMode=b.dataset.analyticsMode;const after=gridState("analytics-"+analyticsMode);after.query=before.query;after.filters={...before.filters};render();return}if(activeGrid&&b.hasAttribute("data-grid-sort")){const index=Number(b.dataset.gridSort),s=gridState(activeGrid.key);s.sort={index,dir:s.sort?.index===index?-s.sort.dir:(activeGrid.columns[index].dir||-1)};redrawGrid(true,index);return}if(activeGrid&&b.hasAttribute("data-grid-reset")){gridStates.delete(activeGrid.key);const view=el("view");const search=view.querySelector("[data-grid-query]");if(search)search.value="";view.querySelectorAll("[data-grid-filter]").forEach(x=>x.value="all");redrawGrid(true);return}if(b.dataset.tab!==undefined){navigate(Number(b.dataset.tab));return}if(b.dataset.mode){mode=b.dataset.mode;render()}if(b.hasAttribute("data-back-matches")){navigate(3);el("view").scrollIntoView({block:"start"});return}if(b.dataset.match){navigate(3,Number(b.dataset.match));const target=el("match-detail");if(target){target.focus({preventScroll:true});target.scrollIntoView({block:"start"})}}});
 document.addEventListener("input",e=>{if(activeGrid&&e.target.matches("[data-grid-query]")){gridState(activeGrid.key).query=e.target.value;redrawGrid()}});
 document.addEventListener("change",e=>{if(activeGrid&&e.target.matches("[data-grid-filter]")){gridState(activeGrid.key).filters[e.target.dataset.gridFilter]=e.target.value;redrawGrid()}});
-(async()=>{try{let r=await fetch("data/highlightly.json",{cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);d=await r.json();el("status").textContent="Dane: Highlightly · Ostatnia aktualizacja: "+date(d.updated)+(d.warnings?.length?" · "+d.warnings.join("; "):"");render()}catch(e){el("status").textContent="Brak danych Highlightly. Uruchom aktualizację po skonfigurowaniu klucza.";console.error(e)}})();
+(async()=>{try{let r=await fetch(new URL("data/highlightly.json",document.baseURI),{cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);d=await r.json();el("status").textContent="Dane: Highlightly · Ostatnia aktualizacja: "+date(d.updated)+(d.warnings?.length?" · "+d.warnings.join("; "):"");loadRoute()}catch(e){el("status").textContent="Brak danych Highlightly. Uruchom aktualizację po skonfigurowaniu klucza.";console.error(e)}})();
