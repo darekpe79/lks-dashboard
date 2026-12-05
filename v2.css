@@ -48,7 +48,5 @@
 /* Compact team tables: no text search, keep selection filters readable. */
 @media(max-width:600px){.grid-tools.no-search .grid-field{flex:1 1 125px}.grid-tools.no-search .grid-field select{min-width:0}}
 
-/* Eight navigation entries, two rows of four on phones. */
-@media(max-width:720px){#nav button:nth-child(n+5){grid-column:span 3}}
 .squad-summary{display:flex;gap:8px 14px;flex-wrap:wrap;align-items:center;margin:0 0 12px;color:var(--muted);font-size:13px}
 .squad-summary strong{color:inherit}.squad-summary b{color:var(--red)}
