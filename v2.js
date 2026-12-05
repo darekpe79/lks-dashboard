@@ -178,18 +178,23 @@ const squadRoster=[
     "OBR"
   ],
   [
+    14,
+    "Szymon Frakowski",
+    "OBR"
+  ],
+  [
     22,
     "Artur Crăciun",
     "OBR"
   ],
   [
-    26,
-    "Mateusz Książek",
+    37,
+    "Julian Keiblinger",
     "OBR"
   ],
   [
-    37,
-    "Julian Keiblinger",
+    38,
+    "Szymon Karasiński",
     "OBR"
   ],
   [
@@ -250,6 +255,16 @@ const squadRoster=[
   [
     13,
     "Karol Podliński",
+    "NAP"
+  ],
+  [
+    17,
+    "Kacper Prusiński",
+    "NAP"
+  ],
+  [
+    18,
+    "Alan Siwek",
     "NAP"
   ],
   [
