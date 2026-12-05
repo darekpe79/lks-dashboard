@@ -1,19 +1,28 @@
-# ŁKS Dashboard 2.0
+# ŁKS Dashboard
 
-Statyczna aplikacja GitHub Pages z danymi Highlightly (RapidAPI). Sezon 2026/27.
+Niezależny, nieoficjalny dashboard poświęcony ŁKS Łódź. Wyniki, terminarz, tabela ligowa i statystyki drużyny w jednym miejscu.
 
-## Aktualizacja
-Sekret repozytorium: HIGHLIGHTLY_API_KEY. Nie umieszczaj klucza w JavaScript ani JSON.
-Workflow **Refresh ŁKS dashboard data** pobiera tabelę, mecze, szczegóły i formę rywala. Harmonogram (Europe/Warsaw): 07:17 i 13:13 codziennie; dodatkowo 15:30, 17:30, 19:30, 21:00, 22:30 i 23:00 od piątku do poniedziałku. Ręczne odświeżanie: Run workflow na main, nie Re-run starego zadania. Checkout pobiera aktualny stan gałęzi. Dane zakończonych meczów są buforowane. Limit lokalny: 35 zapytań na uruchomienie, nie jest to gwarancja dziennego limitu konta (100).
-Workflow **Deploy dashboard to GitHub Pages** publikuje statyczny interfejs i ostatni zapisany snapshot.
-Błąd walidacji tabeli lub wyników zatrzymuje zapis. Braki szczegółów są sygnalizowane w danych.
+**Sezon 2026/2027**
 
-## Zakładki
-Pulpit, Najbliższy mecz, Mecze, Tabela, Zawodnicy, Analityka.
-Rankingi zawodników są wyliczane z wydarzeń, nie zastępują oficjalnych statystyk. Dane domowe i wyjazdowe są sortowane według punktów, bilansu i bramek. H2H oraz dalsze wykresy pozostają do rozbudowy.
+[**Otwórz dashboard**](https://darekpe79.github.io/lks-dashboard/)
 
-## Archiwum
-Gałąź archive-v1-creativesdev zawiera kompletną poprzednią wersję. Stare skrypty i dane w main nie są używane przez aktualne workflows. Nie uruchamiaj starych workflow z gałęzi archiwalnej.
+## Funkcje
 
-## Zużycie API
-[API_USAGE.md](API_USAGE.md) — aktualizowany automatycznie raport dzienny, miesięczny i historia uruchomień. Liczy próby zapytań kolektora; saldo RapidAPI pochodzi z ostatniego odczytu nagłówków. Raport nie jest publikowany w statycznej aplikacji. Repozytorium pozostaje publiczne.
+- **Pulpit** – najważniejsze informacje o drużynie i jej sytuacji w rozgrywkach.
+- **Najbliższy mecz** – informacje o nadchodzącym spotkaniu i formie przeciwnika.
+- **Mecze** – terminarz, wyniki i dostępne szczegóły spotkań.
+- **Tabela** – klasyfikacja ligowa.
+- **Zawodnicy** – statystyki i rankingi na podstawie dostępnych wydarzeń meczowych.
+- **Analityka** – forma drużyny oraz zestawienia wyników u siebie i na wyjeździe.
+
+## Dane i aktualizacje
+
+Dane pochodzą z Highlightly (RapidAPI) i są automatycznie aktualizowane kilka razy dziennie, częściej w okresie od piątku do poniedziałku. Zakres statystyk zależy od dostępności danych źródłowych. Rankingi zawodników nie są oficjalnymi statystykami rozgrywek.
+
+## Technologia
+
+Statyczna aplikacja publikowana w GitHub Pages. Pobieranie i walidacja danych odbywają się za pomocą GitHub Actions, niezależnie od interfejsu użytkownika. Klucz API pozostaje po stronie procesu aktualizacji i nie jest udostępniany przeglądarce.
+
+Raport techniczny: [zużycie API](API_USAGE.md).
+
+Projekt kibicowski, niezwiązany oficjalnie z klubem ŁKS Łódź.
