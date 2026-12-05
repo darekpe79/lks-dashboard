@@ -3,7 +3,7 @@
   "season": 2026,
   "teamId": 2977582,
   "leagueId": 91841,
-  "updated": "2026-12-05T15:33:57.808514+00:00",
+  "updated": "2026-12-05T15:52:22.467708+00:00",
   "standings": {
     "groups": [
       {
@@ -1168,12 +1168,12 @@
         "logo": "https://highlightly.net/soccer/images/countries/PL.svg"
       },
       "state": {
-        "clock": 45,
+        "clock": 61,
         "score": {
-          "current": "0 - 0",
+          "current": "1 - 0",
           "penalties": null
         },
-        "description": "Half time"
+        "description": "Second half"
       },
       "awayTeam": {
         "id": 2977582,
@@ -11493,6 +11493,76 @@
           "playerId": 88185489,
           "substituted": null,
           "assistingPlayerId": null
+        },
+        {
+          "team": {
+            "id": 5924595,
+            "logo": "https://highlightly.net/soccer/images/teams/5924595.png",
+            "name": "Unia Skierniewice"
+          },
+          "time": "46",
+          "type": "Substitution",
+          "assist": null,
+          "player": "J. Kaminski",
+          "playerId": 88185489,
+          "substituted": "E. Wolinski",
+          "assistingPlayerId": 79452849
+        },
+        {
+          "team": {
+            "id": 5924595,
+            "logo": "https://highlightly.net/soccer/images/teams/5924595.png",
+            "name": "Unia Skierniewice"
+          },
+          "time": "51",
+          "type": "Substitution",
+          "assist": null,
+          "player": "J. Mierzwa",
+          "playerId": 95671667,
+          "substituted": "L. Wolsztynski",
+          "assistingPlayerId": 6478794
+        },
+        {
+          "team": {
+            "id": 2977582,
+            "logo": "https://highlightly.net/soccer/images/teams/2977582.png",
+            "name": "ŁKS Łódź"
+          },
+          "time": "54",
+          "type": "Substitution",
+          "assist": null,
+          "player": "M. Wysokinski",
+          "playerId": 52173975,
+          "substituted": "A. Arasa",
+          "assistingPlayerId": 29900913
+        },
+        {
+          "team": {
+            "id": 5924595,
+            "logo": "https://highlightly.net/soccer/images/teams/5924595.png",
+            "name": "Unia Skierniewice"
+          },
+          "time": "56",
+          "type": "Goal",
+          "assist": "B. Bida",
+          "player": "L. Wolsztynski",
+          "playerId": 6478794,
+          "substituted": null,
+          "assistingPlayerId": 6610492
+        },
+        {
+          "team": {
+            "id": 5924595,
+            "logo": "https://highlightly.net/soccer/images/teams/5924595.png",
+            "name": "Unia Skierniewice"
+          },
+          "time": "58",
+          "type": "Yellow Card",
+          "assist": null,
+          "player": null,
+          "playerId": null,
+          "substituted": null,
+          "assistingPlayerId": null
         }
       ],
       "predictions": {
@@ -11561,6 +11631,28 @@
               "away": "39.65%",
               "draw": "34.96%",
               "home": "25.39%"
+            }
+          },
+          {
+            "type": "live",
+            "modelType": "three-way",
+            "description": "ŁKS Łódź is most likely to win the game against Unia Skierniewice.",
+            "generatedAt": "2026-12-05T15:36:32.151Z",
+            "probabilities": {
+              "away": "38.85%",
+              "draw": "35.10%",
+              "home": "26.04%"
+            }
+          },
+          {
+            "type": "live",
+            "modelType": "three-way",
+            "description": "ŁKS Łódź is most likely to win the game against Unia Skierniewice.",
+            "generatedAt": "2026-12-05T15:45:52.996Z",
+            "probabilities": {
+              "away": "39.60%",
+              "draw": "37.81%",
+              "home": "22.59%"
             }
           }
         ],
@@ -11637,31 +11729,31 @@
         {
           "statistics": [
             {
-              "value": 42,
+              "value": 59,
               "displayName": "Attacks"
             },
             {
-              "value": 10,
+              "value": 12,
               "displayName": "Free Kicks"
             },
             {
-              "value": 5,
+              "value": 7,
               "displayName": "Throw-Ins"
             },
             {
-              "value": 3,
+              "value": 5,
               "displayName": "Goal Kicks"
             },
             {
-              "value": 0,
+              "value": 0.17,
               "displayName": "Shots accuracy"
             },
             {
-              "value": 0.43,
+              "value": 0.48,
               "displayName": "Possession"
             },
             {
-              "value": 0,
+              "value": 1,
               "displayName": "Shots on target"
             },
             {
@@ -11669,7 +11761,7 @@
               "displayName": "Corners"
             },
             {
-              "value": 2,
+              "value": 3,
               "displayName": "Offsides"
             },
             {
@@ -11685,7 +11777,7 @@
               "displayName": "Blocked shots"
             },
             {
-              "value": 1,
+              "value": 2,
               "displayName": "Yellow cards"
             }
           ],
@@ -11698,15 +11790,15 @@
         {
           "statistics": [
             {
-              "value": 45,
+              "value": 51,
               "displayName": "Attacks"
             },
             {
-              "value": 8,
+              "value": 11,
               "displayName": "Free Kicks"
             },
             {
-              "value": 16,
+              "value": 18,
               "displayName": "Throw-Ins"
             },
             {
@@ -11714,11 +11806,11 @@
               "displayName": "Goal Kicks"
             },
             {
-              "value": 0.18,
+              "value": 0.17,
               "displayName": "Shots accuracy"
             },
             {
-              "value": 0.57,
+              "value": 0.52,
               "displayName": "Possession"
             },
             {
@@ -11726,7 +11818,7 @@
               "displayName": "Shots on target"
             },
             {
-              "value": 2,
+              "value": 3,
               "displayName": "Corners"
             },
             {
@@ -11738,7 +11830,7 @@
               "displayName": "Red cards"
             },
             {
-              "value": 3,
+              "value": 4,
               "displayName": "Shots off target"
             },
             {
@@ -11766,12 +11858,12 @@
         "logo": "https://highlightly.net/soccer/images/countries/PL.svg"
       },
       "state": {
-        "clock": 45,
+        "clock": 61,
         "score": {
-          "current": "0 - 0",
+          "current": "1 - 0",
           "penalties": null
         },
-        "description": "Half time"
+        "description": "Second half"
       },
       "awayTeam": {
         "id": 2977582,
@@ -12351,12 +12443,12 @@
         "logo": "https://highlightly.net/soccer/images/countries/PL.svg"
       },
       "state": {
-        "clock": 45,
+        "clock": 61,
         "score": {
-          "current": "0 - 0",
+          "current": "1 - 0",
           "penalties": null
         },
-        "description": "Half time"
+        "description": "Second half"
       },
       "awayTeam": {
         "id": 2977582,
@@ -12687,9 +12779,9 @@
     "lastRunRequests": 6,
     "quota": {
       "limit": 100,
-      "remaining": 88,
-      "observed_at": "2026-12-05T15:33:57.808313+00:00",
-      "reset_at": "2026-12-06T11:52:00.808313+00:00"
+      "remaining": 82,
+      "observed_at": "2026-12-05T15:52:22.467570+00:00",
+      "reset_at": "2026-12-06T11:52:00.467570+00:00"
     }
   }
 }
