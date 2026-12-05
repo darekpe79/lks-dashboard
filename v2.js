@@ -53,7 +53,7 @@ const form=(ms,id=d.teamId)=>'<div class="form">'+ms.filter(done).slice(-5).map(
 const match=(m,showLink=true)=>m?'<small>'+esc(date(m.date))+' · '+esc(m.round.replace("Regular Season - ","Kolejka "))+'</small><div class="match">'+team(m.homeTeam)+'<div class="score">'+esc(score(m)||"– : –")+'</div>'+team(m.awayTeam)+'</div>'+(showLink?'<button class="link" data-match="'+m.id+'">Szczegóły →</button>':""):'<p class="muted">Brak danych</p>';
 const rows=()=>d.standings.groups.flatMap(g=>g.standings);
 const completed=()=>d.matches.filter(done);
-const next=()=>d.matches.find(m=>m.state.description==="Not started"&&Date.parse(m.date)>=Date.now());
+const next=()=>d.matches.find(m=>!done(m)&&!["not started","postponed","cancelled","canceled","abandoned","suspended","awarded","walkover"].includes(m.state.description.toLowerCase())&&score(m)!=null&&Math.abs(Date.now()-Date.parse(m.date))<4*3600000)||d.matches.find(m=>m.state.description==="Not started"&&Date.parse(m.date)>=Date.now()-3*3600000);
 const prev=()=>completed().at(-1);
 const stats=(m,id)=>Object.fromEntries((m?.statistics||[]).find(s=>s.team.id===id)?.statistics?.map(s=>[s.displayName,s.value])||[]);
 const labels={"Attacks":"Ataki","Free Kicks":"Rzuty wolne","Throw-Ins":"Auty","Goal Kicks":"Wykopy od bramki","Shots accuracy":"Celność strzałów","Possession":"Posiadanie piłki","Shots on target":"Strzały celne","Corners":"Rzuty rożne","Offsides":"Spalone","Red cards":"Czerwone kartki","Shots off target":"Strzały niecelne","Blocked shots":"Strzały zablokowane","Yellow cards":"Żółte kartki"};
