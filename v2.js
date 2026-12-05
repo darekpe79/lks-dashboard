@@ -57,10 +57,16 @@ const next=()=>d.matches.find(m=>!done(m)&&!["not started","postponed","cancelle
 const prev=()=>completed().at(-1);
 const stats=(m,id)=>Object.fromEntries((m?.statistics||[]).find(s=>s.team.id===id)?.statistics?.map(s=>[s.displayName,s.value])||[]);
 const labels={"Attacks":"Ataki","Free Kicks":"Rzuty wolne","Throw-Ins":"Auty","Goal Kicks":"Wykopy od bramki","Shots accuracy":"Celność strzałów","Possession":"Posiadanie piłki","Shots on target":"Strzały celne","Corners":"Rzuty rożne","Offsides":"Spalone","Red cards":"Czerwone kartki","Shots off target":"Strzały niecelne","Blocked shots":"Strzały zablokowane","Yellow cards":"Żółte kartki"};
-const events={"Goal":"Bramka","Penalty":"Gol z karnego","Missed Penalty":"Niewykorzystany karny","VAR Goal Cancelled":"Bramka anulowana przez VAR","Yellow Card":"Żółta kartka","Red Card":"Czerwona kartka","Substitution":"Zmiana"};
+const events={"Goal":"Bramka","Own Goal":"Bramka samobójcza","Penalty":"Gol z karnego","Missed Penalty":"Niewykorzystany karny","VAR Goal Cancelled":"Bramka anulowana przez VAR","Yellow Card":"Żółta kartka","Red Card":"Czerwona kartka","Substitution":"Zmiana"};
 const display=(k,v)=>v==null?"—":["Possession","Shots accuracy"].includes(k)?Math.round(v*100)+"%":v;
 function prediction(m){return compactPrediction(m)}
-function detail(m){if(!m)return "";let x=d.details[String(m.id)];if(!x)return card("Szczegóły",match(m,false)+'<p class="notice">Szczegóły jeszcze niepobrane.</p>');let a=stats(x,m.homeTeam.id),b=stats(x,m.awayTeam.id);let ev=(x.events||[]).map(e=>'<div class="event"><b>'+esc(e.time)+'′</b><div><small>'+esc(e.team?.name)+' · '+esc(events[e.type]||e.type)+'</small><br><b>'+esc(e.player)+'</b>'+ (e.assist&&["Goal","Penalty"].includes(e.type)?' · asysta: '+esc(e.assist):"")+(e.substituted?' / '+esc(e.substituted):"")+'</div></div>').join("");return card("Szczegóły meczu",match(m,false))+grid(card("Wydarzenia",ev||'<p class="muted">Brak wydarzeń</p>'),card("Statystyki",table([m.homeTeam.name,"Statystyka",m.awayTeam.name],Object.keys({...a,...b}).map(k=>tr([display(k,a[k]),labels[k]||k,display(k,b[k])]))))+card("Prognoza przedmeczowa",prediction(x)))}
+function renderEvent(e){
+  const goal=["Goal","Penalty","Own Goal"].includes(e.type),cancelled=e.type==="VAR Goal Cancelled",missed=e.type==="Missed Penalty";
+  const cls=goal?" event-goal":cancelled?" event-cancelled":missed?" event-missed":"";
+  const mark=goal?'<span class="event-mark" aria-hidden="true">⚽</span>':cancelled?'<span class="event-mark event-var" aria-hidden="true">VAR</span>':missed?'<span class="event-mark" aria-hidden="true">×</span>':"";
+  return '<div class="event'+cls+'"><b class="event-time">'+esc(e.time)+'′'+mark+'</b><div><small>'+esc(e.team?.name)+' · '+esc(events[e.type]||e.type)+'</small><br><b>'+esc(e.player)+'</b>'+(e.assist&&["Goal","Penalty"].includes(e.type)?' · asysta: '+esc(e.assist):"")+(e.substituted?' / '+esc(e.substituted):"")+'</div></div>';
+}
+function detail(m){if(!m)return "";let x=d.details[String(m.id)];if(!x)return card("Szczegóły",match(m,false)+'<p class="notice">Szczegóły jeszcze niepobrane.</p>');let a=stats(x,m.homeTeam.id),b=stats(x,m.awayTeam.id);let ev=(x.events||[]).map(renderEvent).join("");return card("Szczegóły meczu",match(m,false))+grid(card("Wydarzenia",ev||'<p class="muted">Brak wydarzeń</p>'),card("Statystyki",table([m.homeTeam.name,"Statystyka",m.awayTeam.name],Object.keys({...a,...b}).map(k=>tr([display(k,a[k]),labels[k]||k,display(k,b[k])]))))+card("Prognoza przedmeczowa",prediction(x)))}
 
 const pct=n=>Number.isFinite(n)?n.toLocaleString("pl-PL",{minimumFractionDigits:2,maximumFractionDigits:2})+"%":"—";
 const shortDate=v=>new Date(v).toLocaleDateString("pl-PL",{timeZone:"Europe/Warsaw",day:"2-digit",month:"2-digit"});
