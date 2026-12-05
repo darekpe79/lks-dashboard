@@ -2,7 +2,7 @@ const el=id=>document.getElementById(id);
 const esc=v=>String(v??"—").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const date=v=>v?new Date(v).toLocaleString("pl-PL",{timeZone:"Europe/Warsaw",day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}):"—";
 let d,tab=0,mode="total",selected=null;
-const tabs=["Pulpit","Ostatni mecz","Najbliższy mecz","Terminarz","Tabela","Zawodnicy","Analityka"];
+const tabs=["Pulpit","Ostatni mecz","Najbliższy mecz","Terminarz","Tabela","Zawodnicy","Analityka","Kadra"];
 const card=(title,body)=>'<article class="card"><h2>'+esc(title)+'</h2>'+body+'</article>';
 const grid=(...s)=>'<div class="grid">'+s.join("")+'</div>';
 const table=(heads,rows)=>'<div class="scroll"><table><thead><tr>'+heads.map(h=>'<th>'+esc(h)+'</th>').join("")+'</tr></thead><tbody>'+rows.join("")+'</tbody></table></div>';
@@ -125,9 +125,219 @@ function standings(){
   const items=rs.map((r,i)=>{const t=r[mode],position=mode==="total"?r.position:i+1,values=[position,r.team.name,t.games,t.wins,t.draws,t.loses,t.scoredGoals,t.receivedGoals,t.scoredGoals-t.receivedGoals,pts(r)];return {values,sort:[position,r.team.name,t.games,t.wins,t.draws,t.loses,t.scoredGoals,t.receivedGoals,t.scoredGoals-t.receivedGoals,pts(r)],cells:{1:logo(r.team)+esc(r.team.name)},search:r.team.name,cls:r.team.id===d.teamId?"lks":""}});
   return card("Tabela I ligi",'<div class="controls">'+[["total","Ogólna"],["home","Domowa"],["away","Wyjazdowa"]].map(([k,v])=>'<button data-mode="'+k+'" class="'+(mode===k?"active":"")+'">'+v+'</button>').join("")+'</div><p class="muted">'+(mode==="total"?"Pozycje dostawcy":"Klasyfikacja własna: punkty, bilans i bramki")+' · BZ: bramki zdobyte · BS: bramki stracone.</p>'+interactiveTable("standings",[{label:"Poz.",dir:1,title:"Sortuj według pozycji w wybranej tabeli"},{label:"Drużyna",dir:1},"M","Z","R","P",{label:"BZ",title:"Sortuj według bramek zdobytych"},{label:"BS",title:"Sortuj według bramek straconych",dir:1},"+/-","PKT"],items,{search:false}));
 }
-function players(){let map=new Map(),covered=0;const add=(id,name,k)=>{if(!name)return;let key=id?"id:"+id:"name:"+name.toLowerCase();let p=map.get(key)||{name,g:0,a:0,y:0,r:0};if(name.length>p.name.length)p.name=name;p[k]++;map.set(key,p)};for(let m of completed()){let x=d.details[String(m.id)];if(!x?.events?.length)continue;covered++;for(let e of x.events){if(e.team.id!==d.teamId)continue;if(["Goal","Penalty"].includes(e.type)){add(e.playerId,e.player,"g");if(e.assist&&e.assistingPlayerId!==e.playerId)add(e.assistingPlayerId,e.assist,"a")}if(e.type==="Yellow Card")add(e.playerId,e.player,"y");if(e.type==="Red Card")add(e.playerId,e.player,"r")}}
-  const items=[...map.values()].sort((a,b)=>b.g-a.g||b.a-a.a||a.name.localeCompare(b.name)).map(p=>({values:[p.name,p.g,p.a,p.y,p.r],search:p.name,tags:{event:[...(p.g?["goals"]:[]),...(p.a?["assists"]:[]),...(p.y?["yellow"]:[]),...(p.r?["red"]:[])]}}));
-  return card("Zawodnicy ŁKS",'<p class="notice">Ranking z zarejestrowanych wydarzeń: '+covered+' / '+completed().length+' meczów. Nie zastępuje oficjalnych statystyk; brak pełnych składów i minut.</p>'+interactiveTable("players",[{label:"Zawodnik",dir:1},"Bramki","Asysty","ŻK","CK"],items,{searchLabel:"Szukaj zawodnika",placeholder:"Imię lub nazwisko…",filters:[{key:"event",label:"Zdarzenia",options:[["all","Wszyscy"],["goals","Strzelcy"],["assists","Asystujący"],["yellow","Żółte kartki"],["red","Czerwone kartki"]]}]}));
+/* Squad: roster from https://lkslodz.pl/mecze/kadra/, consulted 2026-12-05; manual snapshot. */
+const squadRoster=[
+  [
+    1,
+    "Łukasz Bomba",
+    "BR"
+  ],
+  [
+    12,
+    "Mikołaj Ćwikliński",
+    "BR"
+  ],
+  [
+    40,
+    "James Rhodes",
+    "BR"
+  ],
+  [
+    77,
+    "Damian Węglarz",
+    "BR"
+  ],
+  [
+    3,
+    "Krzysztof Fałowski",
+    "OBR"
+  ],
+  [
+    4,
+    "Bartosz Farbiszewski",
+    "OBR"
+  ],
+  [
+    5,
+    "Łukasz Wiech",
+    "OBR"
+  ],
+  [
+    6,
+    "Sebastian Rudol",
+    "OBR"
+  ],
+  [
+    7,
+    "Dominik Sokół",
+    "OBR"
+  ],
+  [
+    11,
+    "Marcel Błachewicz",
+    "OBR"
+  ],
+  [
+    22,
+    "Artur Crăciun",
+    "OBR"
+  ],
+  [
+    26,
+    "Mateusz Książek",
+    "OBR"
+  ],
+  [
+    37,
+    "Julian Keiblinger",
+    "OBR"
+  ],
+  [
+    8,
+    "Kōki Hinokio",
+    "POM"
+  ],
+  [
+    10,
+    "Igor Strzałek",
+    "POM"
+  ],
+  [
+    19,
+    "Kacper Nowakowski",
+    "POM"
+  ],
+  [
+    20,
+    "Mateusz Wysokiński",
+    "POM"
+  ],
+  [
+    21,
+    "Mateusz Kupczak",
+    "POM"
+  ],
+  [
+    27,
+    "Serhij Krykun",
+    "POM"
+  ],
+  [
+    28,
+    "Michał Kaput",
+    "POM"
+  ],
+  [
+    33,
+    "Lenard Szczygieł",
+    "POM"
+  ],
+  [
+    34,
+    "Sebastian Sopel",
+    "POM"
+  ],
+  [
+    88,
+    "Kacper Terlecki",
+    "POM"
+  ],
+  [
+    9,
+    "Andreu Arasa",
+    "NAP"
+  ],
+  [
+    13,
+    "Karol Podliński",
+    "NAP"
+  ],
+  [
+    32,
+    "Fabian Olejniczak",
+    "NAP"
+  ],
+  [
+    99,
+    "Fabian Piasecki",
+    "NAP"
+  ]
+];
+
+const squadPositions={BR:"Bramkarz",OBR:"Obrońca",POM:"Pomocnik",NAP:"Napastnik"};
+const squadName=v=>normalizeSearch(v).replace(/[.]/g," ").replace(/\s+/g," ").trim();
+const squadAliases=new Map();
+for(const [nr,name] of squadRoster){
+  const words=squadName(name).split(" ");
+  for(const alias of [words.join(" "),words[0][0]+" "+words.slice(1).join(" ")]){
+    if(!squadAliases.has(alias))squadAliases.set(alias,new Set());
+    squadAliases.get(alias).add(nr);
+  }
+}
+function squadMatch(name){const c=squadAliases.get(squadName(name));return c?.size===1?[...c][0]:null}
+function seasonPlayerEvents(){
+  const records=new Map(squadRoster.map(([nr,name,pos])=>["roster:"+nr,{nr,name,pos,g:0,a:0,y:0,r:0,seen:false}]));
+  const games=completed(),observations=[];
+  let covered=0,unassigned=0;
+  for(const m of games){
+    const events=d.details[String(m.id)]?.events;
+    if(!Array.isArray(events)||!events.length)continue;
+    covered++;
+    for(const e of events)if(e.team?.id===d.teamId)observations.push(e);
+  }
+  const idCandidates=new Map();
+  function observe(id,name){
+    const nr=squadMatch(name);
+    if(id==null||nr==null)return;
+    const k=String(id);
+    if(!idCandidates.has(k))idCandidates.set(k,new Set());
+    idCandidates.get(k).add(nr);
+  }
+  for(const e of observations){
+    observe(e.playerId,e.player);
+    if(["Goal","Penalty"].includes(e.type))observe(e.assistingPlayerId,e.assist);
+    if(e.type==="Substitution")observe(e.assistingPlayerId,e.substituted);
+  }
+  function lookup(id,name){
+    const byName=squadMatch(name);
+    if(byName!=null)return "roster:"+byName;
+    if(!name&&id!=null){const ids=idCandidates.get(String(id));if(ids?.size===1)return "roster:"+[...ids][0]}
+    if(!name)return null;
+    return "outside:"+squadName(name);
+  }
+  function add(id,name,kind){
+    const key=lookup(id,name);
+    if(!key){if(kind)unassigned++;return null}
+    if(!records.has(key))records.set(key,{nr:null,name,pos:null,g:0,a:0,y:0,r:0,seen:false});
+    const p=records.get(key);p.seen=true;if(kind)p[kind]++;return key;
+  }
+  for(const e of observations){
+    const isGoal=["Goal","Penalty"].includes(e.type);
+    const kind=isGoal?"g":e.type==="Yellow Card"?"y":e.type==="Red Card"?"r":null;
+    const scorer=add(e.playerId,e.player,kind);
+    if(isGoal&&e.assist){
+      const assist=lookup(e.assistingPlayerId,e.assist);
+      if(assist!==scorer&&(e.assistingPlayerId==null||e.playerId==null||e.assistingPlayerId!==e.playerId))add(e.assistingPlayerId,e.assist,"a");
+    }
+    if(e.type==="Substitution")add(e.assistingPlayerId,e.substituted,null);
+  }
+  return {players:[...records.values()],covered,total:games.length,unassigned};
+}
+const playerTags=p=>[...(p.g?["goals"]:[]),...(p.a?["assists"]:[]),...(p.y?["yellow"]:[]),...(p.r?["red"]:[])];
+const playerEventFilter={key:"event",label:"Zdarzenia",options:[["all","Wszyscy"],["goals","Strzelcy"],["assists","Asystujący"],["yellow","Żółte kartki"],["red","Czerwone kartki"]]};
+function players(){
+  const data=seasonPlayerEvents(),items=data.players.filter(p=>p.g||p.a||p.y||p.r).sort((a,b)=>b.g-a.g||b.a-a.a||collator.compare(a.name,b.name)).map(p=>({values:[p.name,p.g,p.a,p.y,p.r],search:p.name,tags:{event:playerTags(p)}}));
+  return card("Zawodnicy ŁKS",'<p class="notice">Ranking z zarejestrowanych wydarzeń: '+data.covered+' / '+data.total+' meczów. Nie zastępuje oficjalnych statystyk; brak pełnych składów i minut.</p>'+interactiveTable("players",[{label:"Zawodnik",dir:1},"Bramki","Asysty","ŻK","CK"],items,{searchLabel:"Szukaj zawodnika",placeholder:"Imię lub nazwisko…",filters:[playerEventFilter]}));
+}
+function squad(){
+  const data=seasonPlayerEvents(),listed=data.players.filter(p=>p.nr!=null),outside=data.players.filter(p=>p.nr==null);
+  const items=listed.map(p=>({values:[p.nr,p.name,p.pos,...["g","a","y","r"].map(k=>p.seen?p[k]:null)],search:p.name,tags:{position:p.pos,event:playerTags(p)}}));
+  const counts=Object.keys(squadPositions).map(k=>'<span><b>'+listed.filter(p=>p.pos===k).length+'</b> '+esc(k)+'</span>').join("");
+  const positionFilter={key:"position",label:"Pozycja",options:[["all","Wszyscy"],["BR","Bramkarze"],["OBR","Obrońcy"],["POM","Pomocnicy"],["NAP","Napastnicy"]]};
+  const tableHtml=interactiveTable("squad",[{label:"Nr",dir:1},{label:"Zawodnik",dir:1},{label:"Poz.",dir:1},"Bramki","Asysty","ŻK","CK"],items,{search:false,filters:[positionFilter,playerEventFilter]});
+  const note='<p class="muted">BR – bramkarz, OBR – obrońca, POM – pomocnik, NAP – napastnik. Numery i pozycje: <a href="https://lkslodz.pl/mecze/kadra/" target="_blank" rel="noopener noreferrer">oficjalny wykaz klubu</a> (odczyt 05.12.2026). Statystyki: wydarzenia Highlightly z '+data.covered+' / '+data.total+' zakończonych meczów ligowych. „—” oznacza brak dopasowanego wydarzenia zawodnika, a 0 – brak danego rodzaju zdarzenia w zapisanych danych. Nie jest to informacja o liczbie występów ani minutach.</p>';
+  const outsideNote=outside.length?'<p class="muted">W danych sezonowych występują także osoby spoza powyższego wykazu: '+esc(outside.map(p=>p.name).sort(collator.compare).join(", "))+'. Ich zarejestrowane bramki, asysty i kartki pozostają w zakładce Zawodnicy. Nie przypisujemy im numerów ani pozycji bez potwierdzenia.</p>':"";
+  return card("Kadra ŁKS · sezon 2026/27",'<div class="squad-summary"><strong>'+listed.length+' zawodników</strong>'+counts+'</div>'+tableHtml+note+outsideNote+(data.unassigned?'<p class="notice">Zdarzenia bez dopasowania osoby: '+data.unassigned+'.</p>':""));
 }
 /* Season analytics: all measurements are derived from the existing snapshot. */
 let analyticsMode="overview";
@@ -237,7 +447,7 @@ function analytics(){
   const tabular=interactiveTable("analytics-"+analyticsMode,[{label:"Mecz nr",dir:1},{label:"Data",dir:1},{label:"Spotkanie",dir:1},{label:"Wynik",sortable:false},...columns.map(m=>({label:m.label,dir:m.dir}))],items,{search:false,filters:[venueFilter,resultFilter]});
   return card("Analityka sezonu",controls+tabular+'<p class="muted">BZ / BS: bramki zdobyte / stracone przez ŁKS. Punkty narastająco to stan po danym meczu całego sezonu, niezależnie od filtrów. Wynik w kolejności gospodarz – gość.</p>')+'<section id="analytics-extras">'+analyticsExtras(gridRows(activeGrid))+'</section>';
 }
-function render(){activeGrid=null;const crest=document.querySelector?.(".crest");if(crest){const t=rows().find(r=>r.team.id===d.teamId)?.team;if(t?.logo)crest.innerHTML=logo(t)}el("nav").innerHTML=tabs.map((t,i)=>'<button data-tab="'+i+'" aria-selected="'+(i===tab)+'">'+t+'</button>').join("");el("view").innerHTML=[dashboard,lastMatch,opponent,fixtures,standings,players,analytics][tab]();}
+function render(){activeGrid=null;const crest=document.querySelector?.(".crest");if(crest){const t=rows().find(r=>r.team.id===d.teamId)?.team;if(t?.logo)crest.innerHTML=logo(t)}el("nav").innerHTML=tabs.map((t,i)=>'<button data-tab="'+i+'" aria-selected="'+(i===tab)+'">'+t+'</button>').join("");el("view").innerHTML=[dashboard,lastMatch,opponent,fixtures,standings,players,analytics,squad][tab]();}
 document.addEventListener("click",e=>{let b=e.target.closest("button");if(!b||!d)return;if(b.dataset.analyticsMode&&analyticsModes.some(([k])=>k===b.dataset.analyticsMode)){const before=gridState("analytics-"+analyticsMode);analyticsMode=b.dataset.analyticsMode;const after=gridState("analytics-"+analyticsMode);after.query=before.query;after.filters={...before.filters};render();return}if(activeGrid&&b.hasAttribute("data-grid-sort")){const index=Number(b.dataset.gridSort),s=gridState(activeGrid.key);s.sort={index,dir:s.sort?.index===index?-s.sort.dir:(activeGrid.columns[index].dir||-1)};redrawGrid(true,index);return}if(activeGrid&&b.hasAttribute("data-grid-reset")){gridStates.delete(activeGrid.key);const view=el("view");const search=view.querySelector("[data-grid-query]");if(search)search.value="";view.querySelectorAll("[data-grid-filter]").forEach(x=>x.value="all");redrawGrid(true);return}if(b.dataset.tab!==undefined){tab=Number(b.dataset.tab);selected=null;render();window.scrollTo({top:0,behavior:"auto"});return}if(b.dataset.mode){mode=b.dataset.mode;render()}if(b.hasAttribute("data-back-matches")){selected=null;render();el("view").scrollIntoView({block:"start"});return}if(b.dataset.match){selected=Number(b.dataset.match);tab=3;render();const target=el("match-detail");if(target){target.focus({preventScroll:true});target.scrollIntoView({block:"start"})}}});
 document.addEventListener("input",e=>{if(activeGrid&&e.target.matches("[data-grid-query]")){gridState(activeGrid.key).query=e.target.value;redrawGrid()}});
 document.addEventListener("change",e=>{if(activeGrid&&e.target.matches("[data-grid-filter]")){gridState(activeGrid.key).filters[e.target.dataset.gridFilter]=e.target.value;redrawGrid()}});
