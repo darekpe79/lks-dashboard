@@ -44,3 +44,6 @@
 /* Compact analytics filters without a redundant team search. */
 .grid-tools.no-search .grid-field{flex:1 1 135px}
 @media(max-width:600px){.grid-tools.no-search .grid-field{flex:1 1 0;min-width:0}}
+
+/* Compact team tables: no text search, keep selection filters readable. */
+@media(max-width:600px){.grid-tools.no-search .grid-field{flex:1 1 125px}.grid-tools.no-search .grid-field select{min-width:0}}
