@@ -1,18 +1,18 @@
 # Highlightly — zużycie API
 
-Raport wygenerowany: **05.12.2026 17:27:59 CET**.
+Raport wygenerowany: **05.12.2026 17:45:42 CET**.
 
 ## Limit RapidAPI
 
 - Plan Basic: **100 zapytań na okres dzienny**. Nie ma wspólnej puli miesięcznej.
-- Ostatni odczyt: **76/100 pozostało**, 24 wykorzystano w okresie limitu.
-- Czas odczytu: 05.12.2026 17:27:59 CET. To nie jest odczyt na żywo między aktualizacjami.
+- Ostatni odczyt: **69/100 pozostało**, 31 wykorzystano w okresie limitu.
+- Czas odczytu: 05.12.2026 17:45:42 CET. To nie jest odczyt na żywo między aktualizacjami.
 - Przewidywane odnowienie limitu wg nagłówka: 06.12.2026 12:52:00 CET.
 
 ## Statystyki naszego kolektora
 
-- Dzisiaj (2026-12-05, czas polski): **42** zarejestrowanych prób zapytań.
-- Miesiąc 2026-12: **60** zarejestrowanych prób zapytań.
+- Dzisiaj (2026-12-05, czas polski): **49** zarejestrowanych prób zapytań.
+- Miesiąc 2026-12: **67** zarejestrowanych prób zapytań.
 - Teoretyczna pojemność 31 pełnych okresów dziennych: **3100**.
 - Po dzisiejszym dniu pozostaje 26 dni kalendarzowych (orientacyjnie 2600 zapytań w kolejnych pełnych okresach; nie jest to saldo RapidAPI).
 
@@ -22,19 +22,20 @@ Historia obejmuje zapisany snapshot z 04.12.2026 15:33:41 CET i kolejne zarejest
 
 | Miesiąc | Zarejestrowane zapytania |
 |---|---:|
-| 2026-12 | 60 |
+| 2026-12 | 67 |
 
 ## Dni bieżącego miesiąca
 
 | Data | Zarejestrowane zapytania |
 |---|---:|
-| 2026-12-05 | 42 |
+| 2026-12-05 | 49 |
 | 2026-12-04 | 18 |
 
 ## Ostatnie 30 uruchomień
 
 | Zakończenie (PL) | Zapytania | Pozostało wg API w tym uruchomieniu | Status | Tryb |
 |---|---:|---:|---|---|
+| 05.12.2026 17:45:42 CET | 7 | 69/100 | OK | [workflow_dispatch](https://github.com/darekpe79/lks-dashboard/actions/runs/47543859854) |
 | 05.12.2026 17:27:59 CET | 6 | 76/100 | OK | [workflow_dispatch](https://github.com/darekpe79/lks-dashboard/actions/runs/47542167680) |
 | 05.12.2026 16:52:22 CET | 6 | 82/100 | OK | [workflow_dispatch](https://github.com/darekpe79/lks-dashboard/actions/runs/47538687321) |
 | 05.12.2026 16:33:57 CET | 6 | 88/100 | OK | [schedule](https://github.com/darekpe79/lks-dashboard/actions/runs/47536910353) |
