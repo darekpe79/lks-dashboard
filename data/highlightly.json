@@ -3,12 +3,45 @@
   "season": 2026,
   "teamId": 2977582,
   "leagueId": 91841,
-  "updated": "2026-12-05T10:45:48.072871+00:00",
+  "updated": "2026-12-05T15:31:55.980212+00:00",
   "standings": {
     "groups": [
       {
         "name": "I Liga",
         "standings": [
+          {
+            "away": {
+              "wins": 2,
+              "draws": 4,
+              "games": 7,
+              "loses": 1,
+              "scoredGoals": 6,
+              "receivedGoals": 6
+            },
+            "home": {
+              "wins": 6,
+              "draws": 1,
+              "games": 9,
+              "loses": 2,
+              "scoredGoals": 14,
+              "receivedGoals": 8
+            },
+            "team": {
+              "id": 2977582,
+              "logo": "https://highlightly.net/soccer/images/teams/2977582.png",
+              "name": "ŁKS Łódź"
+            },
+            "total": {
+              "wins": 8,
+              "draws": 6,
+              "games": 17,
+              "loses": 3,
+              "scoredGoals": 20,
+              "receivedGoals": 14
+            },
+            "points": 30,
+            "position": 1
+          },
           {
             "away": {
               "wins": 6,
@@ -38,39 +71,6 @@
               "loses": 3,
               "scoredGoals": 27,
               "receivedGoals": 17
-            },
-            "points": 29,
-            "position": 1
-          },
-          {
-            "away": {
-              "wins": 2,
-              "draws": 4,
-              "games": 7,
-              "loses": 1,
-              "scoredGoals": 6,
-              "receivedGoals": 6
-            },
-            "home": {
-              "wins": 6,
-              "draws": 1,
-              "games": 9,
-              "loses": 2,
-              "scoredGoals": 14,
-              "receivedGoals": 8
-            },
-            "team": {
-              "id": 2977582,
-              "logo": "https://highlightly.net/soccer/images/teams/2977582.png",
-              "name": "ŁKS Łódź"
-            },
-            "total": {
-              "wins": 8,
-              "draws": 5,
-              "games": 16,
-              "loses": 3,
-              "scoredGoals": 20,
-              "receivedGoals": 14
             },
             "points": 29,
             "position": 2
@@ -176,39 +176,6 @@
           },
           {
             "away": {
-              "wins": 2,
-              "draws": 1,
-              "games": 8,
-              "loses": 5,
-              "scoredGoals": 11,
-              "receivedGoals": 13
-            },
-            "home": {
-              "wins": 6,
-              "draws": 0,
-              "games": 8,
-              "loses": 2,
-              "scoredGoals": 17,
-              "receivedGoals": 12
-            },
-            "team": {
-              "id": 292677,
-              "logo": "https://highlightly.net/soccer/images/teams/292677.png",
-              "name": "Lechia Gdansk"
-            },
-            "total": {
-              "wins": 8,
-              "draws": 1,
-              "games": 16,
-              "loses": 7,
-              "scoredGoals": 28,
-              "receivedGoals": 25
-            },
-            "points": 25,
-            "position": 6
-          },
-          {
-            "away": {
               "wins": 4,
               "draws": 1,
               "games": 10,
@@ -238,7 +205,73 @@
               "receivedGoals": 21
             },
             "points": 25,
+            "position": 6
+          },
+          {
+            "away": {
+              "wins": 2,
+              "draws": 1,
+              "games": 8,
+              "loses": 5,
+              "scoredGoals": 11,
+              "receivedGoals": 13
+            },
+            "home": {
+              "wins": 6,
+              "draws": 0,
+              "games": 8,
+              "loses": 2,
+              "scoredGoals": 17,
+              "receivedGoals": 12
+            },
+            "team": {
+              "id": 292677,
+              "logo": "https://highlightly.net/soccer/images/teams/292677.png",
+              "name": "Lechia Gdansk"
+            },
+            "total": {
+              "wins": 8,
+              "draws": 1,
+              "games": 17,
+              "loses": 8,
+              "scoredGoals": 29,
+              "receivedGoals": 28
+            },
+            "points": 25,
             "position": 7
+          },
+          {
+            "away": {
+              "wins": 3,
+              "draws": 1,
+              "games": 8,
+              "loses": 4,
+              "scoredGoals": 13,
+              "receivedGoals": 11
+            },
+            "home": {
+              "wins": 3,
+              "draws": 2,
+              "games": 8,
+              "loses": 3,
+              "scoredGoals": 9,
+              "receivedGoals": 8
+            },
+            "team": {
+              "id": 12553034,
+              "logo": "https://highlightly.net/soccer/images/teams/12553034.png",
+              "name": "Pogoń Grod. Mazowiecki"
+            },
+            "total": {
+              "wins": 7,
+              "draws": 3,
+              "games": 17,
+              "loses": 7,
+              "scoredGoals": 23,
+              "receivedGoals": 19
+            },
+            "points": 24,
+            "position": 8
           },
           {
             "away": {
@@ -271,7 +304,7 @@
               "receivedGoals": 26
             },
             "points": 24,
-            "position": 8
+            "position": 9
           },
           {
             "away": {
@@ -304,7 +337,7 @@
               "receivedGoals": 32
             },
             "points": 24,
-            "position": 9
+            "position": 10
           },
           {
             "away": {
@@ -337,39 +370,6 @@
               "receivedGoals": 18
             },
             "points": 22,
-            "position": 10
-          },
-          {
-            "away": {
-              "wins": 3,
-              "draws": 1,
-              "games": 8,
-              "loses": 4,
-              "scoredGoals": 13,
-              "receivedGoals": 11
-            },
-            "home": {
-              "wins": 3,
-              "draws": 2,
-              "games": 8,
-              "loses": 3,
-              "scoredGoals": 9,
-              "receivedGoals": 8
-            },
-            "team": {
-              "id": 12553034,
-              "logo": "https://highlightly.net/soccer/images/teams/12553034.png",
-              "name": "Pogoń Grod. Mazowiecki"
-            },
-            "total": {
-              "wins": 6,
-              "draws": 3,
-              "games": 16,
-              "loses": 7,
-              "scoredGoals": 22,
-              "receivedGoals": 19
-            },
-            "points": 21,
             "position": 11
           },
           {
@@ -495,14 +495,47 @@
             },
             "total": {
               "wins": 5,
-              "draws": 3,
-              "games": 16,
+              "draws": 4,
+              "games": 17,
               "loses": 8,
               "scoredGoals": 22,
               "receivedGoals": 26
             },
-            "points": 18,
+            "points": 19,
             "position": 15
+          },
+          {
+            "away": {
+              "wins": 2,
+              "draws": 3,
+              "games": 7,
+              "loses": 2,
+              "scoredGoals": 12,
+              "receivedGoals": 10
+            },
+            "home": {
+              "wins": 1,
+              "draws": 3,
+              "games": 9,
+              "loses": 5,
+              "scoredGoals": 3,
+              "receivedGoals": 11
+            },
+            "team": {
+              "id": 2964817,
+              "logo": "https://highlightly.net/soccer/images/teams/2964817.png",
+              "name": "Chrobry Głogów"
+            },
+            "total": {
+              "wins": 4,
+              "draws": 6,
+              "games": 17,
+              "loses": 7,
+              "scoredGoals": 18,
+              "receivedGoals": 22
+            },
+            "points": 18,
+            "position": 16
           },
           {
             "away": {
@@ -535,39 +568,6 @@
               "receivedGoals": 23
             },
             "points": 17,
-            "position": 16
-          },
-          {
-            "away": {
-              "wins": 2,
-              "draws": 3,
-              "games": 7,
-              "loses": 2,
-              "scoredGoals": 12,
-              "receivedGoals": 10
-            },
-            "home": {
-              "wins": 1,
-              "draws": 3,
-              "games": 9,
-              "loses": 5,
-              "scoredGoals": 3,
-              "receivedGoals": 11
-            },
-            "team": {
-              "id": 2964817,
-              "logo": "https://highlightly.net/soccer/images/teams/2964817.png",
-              "name": "Chrobry Głogów"
-            },
-            "total": {
-              "wins": 3,
-              "draws": 6,
-              "games": 16,
-              "loses": 7,
-              "scoredGoals": 15,
-              "receivedGoals": 21
-            },
-            "points": 15,
             "position": 17
           },
           {
@@ -595,10 +595,10 @@
             "total": {
               "wins": 3,
               "draws": 3,
-              "games": 16,
-              "loses": 10,
+              "games": 17,
+              "loses": 11,
               "scoredGoals": 13,
-              "receivedGoals": 26
+              "receivedGoals": 27
             },
             "points": 12,
             "position": 18
@@ -1168,12 +1168,12 @@
         "logo": "https://highlightly.net/soccer/images/countries/PL.svg"
       },
       "state": {
-        "clock": null,
+        "clock": 45,
         "score": {
-          "current": null,
+          "current": "0 - 0",
           "penalties": null
         },
-        "description": "Not started"
+        "description": "Half time"
       },
       "awayTeam": {
         "id": 2977582,
@@ -11465,9 +11465,105 @@
         "status": null,
         "temperature": null
       },
-      "events": [],
+      "events": [
+        {
+          "team": {
+            "id": 2977582,
+            "logo": "https://highlightly.net/soccer/images/teams/2977582.png",
+            "name": "ŁKS Łódź"
+          },
+          "time": "16",
+          "type": "Yellow Card",
+          "assist": null,
+          "player": "L. Szczygiel",
+          "playerId": 88168584,
+          "substituted": null,
+          "assistingPlayerId": null
+        },
+        {
+          "team": {
+            "id": 5924595,
+            "logo": "https://highlightly.net/soccer/images/teams/5924595.png",
+            "name": "Unia Skierniewice"
+          },
+          "time": "38",
+          "type": "Yellow Card",
+          "assist": null,
+          "player": "J. Kaminski",
+          "playerId": 88185489,
+          "substituted": null,
+          "assistingPlayerId": null
+        }
+      ],
       "predictions": {
-        "live": [],
+        "live": [
+          {
+            "type": "live",
+            "modelType": "three-way",
+            "description": "ŁKS Łódź is most likely to win the game against Unia Skierniewice.",
+            "generatedAt": "2026-12-05T14:34:29.071Z",
+            "probabilities": {
+              "away": "43.54%",
+              "draw": "26.07%",
+              "home": "30.39%"
+            }
+          },
+          {
+            "type": "live",
+            "modelType": "three-way",
+            "description": "ŁKS Łódź is most likely to win the game against Unia Skierniewice.",
+            "generatedAt": "2026-12-05T14:43:45.389Z",
+            "probabilities": {
+              "away": "44.30%",
+              "draw": "27.08%",
+              "home": "28.61%"
+            }
+          },
+          {
+            "type": "live",
+            "modelType": "three-way",
+            "description": "ŁKS Łódź is most likely to win the game against Unia Skierniewice.",
+            "generatedAt": "2026-12-05T14:53:57.333Z",
+            "probabilities": {
+              "away": "42.56%",
+              "draw": "29.05%",
+              "home": "28.39%"
+            }
+          },
+          {
+            "type": "live",
+            "modelType": "three-way",
+            "description": "ŁKS Łódź is most likely to win the game against Unia Skierniewice.",
+            "generatedAt": "2026-12-05T15:04:53.668Z",
+            "probabilities": {
+              "away": "46.59%",
+              "draw": "30.21%",
+              "home": "23.19%"
+            }
+          },
+          {
+            "type": "live",
+            "modelType": "three-way",
+            "description": "ŁKS Łódź is most likely to win the game against Unia Skierniewice.",
+            "generatedAt": "2026-12-05T15:16:27.642Z",
+            "probabilities": {
+              "away": "40.82%",
+              "draw": "34.04%",
+              "home": "25.14%"
+            }
+          },
+          {
+            "type": "live",
+            "modelType": "three-way",
+            "description": "ŁKS Łódź is most likely to win the game against Unia Skierniewice.",
+            "generatedAt": "2026-12-05T15:25:36.613Z",
+            "probabilities": {
+              "away": "39.65%",
+              "draw": "34.96%",
+              "home": "25.39%"
+            }
+          }
+        ],
         "prematch": [
           {
             "type": "prematch",
@@ -11523,12 +11619,76 @@
               "draw": "25.65%",
               "home": "30.49%"
             }
+          },
+          {
+            "type": "prematch",
+            "modelType": "three-way",
+            "description": "ŁKS Łódź is most likely to win the game against Unia Skierniewice.",
+            "generatedAt": "2026-12-05T11:36:04.508Z",
+            "probabilities": {
+              "away": "43.27%",
+              "draw": "25.88%",
+              "home": "30.85%"
+            }
           }
         ]
       },
       "statistics": [
         {
-          "statistics": [],
+          "statistics": [
+            {
+              "value": 42,
+              "displayName": "Attacks"
+            },
+            {
+              "value": 10,
+              "displayName": "Free Kicks"
+            },
+            {
+              "value": 5,
+              "displayName": "Throw-Ins"
+            },
+            {
+              "value": 3,
+              "displayName": "Goal Kicks"
+            },
+            {
+              "value": 0,
+              "displayName": "Shots accuracy"
+            },
+            {
+              "value": 0.43,
+              "displayName": "Possession"
+            },
+            {
+              "value": 0,
+              "displayName": "Shots on target"
+            },
+            {
+              "value": 1,
+              "displayName": "Corners"
+            },
+            {
+              "value": 2,
+              "displayName": "Offsides"
+            },
+            {
+              "value": 0,
+              "displayName": "Red cards"
+            },
+            {
+              "value": 2,
+              "displayName": "Shots off target"
+            },
+            {
+              "value": 3,
+              "displayName": "Blocked shots"
+            },
+            {
+              "value": 1,
+              "displayName": "Yellow cards"
+            }
+          ],
           "team": {
             "id": 5924595,
             "logo": "https://highlightly.net/soccer/images/teams/5924595.png",
@@ -11536,7 +11696,60 @@
           }
         },
         {
-          "statistics": [],
+          "statistics": [
+            {
+              "value": 45,
+              "displayName": "Attacks"
+            },
+            {
+              "value": 8,
+              "displayName": "Free Kicks"
+            },
+            {
+              "value": 16,
+              "displayName": "Throw-Ins"
+            },
+            {
+              "value": 3,
+              "displayName": "Goal Kicks"
+            },
+            {
+              "value": 0.18,
+              "displayName": "Shots accuracy"
+            },
+            {
+              "value": 0.57,
+              "displayName": "Possession"
+            },
+            {
+              "value": 2,
+              "displayName": "Shots on target"
+            },
+            {
+              "value": 2,
+              "displayName": "Corners"
+            },
+            {
+              "value": 2,
+              "displayName": "Offsides"
+            },
+            {
+              "value": 0,
+              "displayName": "Red cards"
+            },
+            {
+              "value": 3,
+              "displayName": "Shots off target"
+            },
+            {
+              "value": 6,
+              "displayName": "Blocked shots"
+            },
+            {
+              "value": 1,
+              "displayName": "Yellow cards"
+            }
+          ],
           "team": {
             "id": 2977582,
             "logo": "https://highlightly.net/soccer/images/teams/2977582.png",
@@ -11553,12 +11766,12 @@
         "logo": "https://highlightly.net/soccer/images/countries/PL.svg"
       },
       "state": {
-        "clock": null,
+        "clock": 45,
         "score": {
-          "current": null,
+          "current": "0 - 0",
           "penalties": null
         },
-        "description": "Not started"
+        "description": "Half time"
       },
       "awayTeam": {
         "id": 2977582,
@@ -12138,12 +12351,12 @@
         "logo": "https://highlightly.net/soccer/images/countries/PL.svg"
       },
       "state": {
-        "clock": null,
+        "clock": 45,
         "score": {
-          "current": null,
+          "current": "0 - 0",
           "penalties": null
         },
-        "description": "Not started"
+        "description": "Half time"
       },
       "awayTeam": {
         "id": 2977582,
@@ -12474,9 +12687,9 @@
     "lastRunRequests": 6,
     "quota": {
       "limit": 100,
-      "remaining": 26,
-      "observed_at": "2026-12-05T10:45:48.072447+00:00",
-      "reset_at": "2026-12-05T11:52:00.072447+00:00"
+      "remaining": 94,
+      "observed_at": "2026-12-05T15:31:55.979869+00:00",
+      "reset_at": "2026-12-06T11:52:00.979869+00:00"
     }
   }
 }
