@@ -3,7 +3,7 @@
   "season": 2026,
   "teamId": 2977582,
   "leagueId": 91841,
-  "updated": "2026-12-06T13:04:30.239514+00:00",
+  "updated": "2026-12-06T15:36:29.325304+00:00",
   "standings": {
     "groups": [
       {
@@ -330,13 +330,13 @@
             },
             "total": {
               "wins": 6,
-              "draws": 4,
-              "games": 16,
+              "draws": 5,
+              "games": 17,
               "loses": 6,
               "scoredGoals": 19,
               "receivedGoals": 18
             },
-            "points": 22,
+            "points": 23,
             "position": 10
           },
           {
@@ -506,6 +506,39 @@
           },
           {
             "away": {
+              "wins": 2,
+              "draws": 1,
+              "games": 7,
+              "loses": 4,
+              "scoredGoals": 9,
+              "receivedGoals": 12
+            },
+            "home": {
+              "wins": 3,
+              "draws": 1,
+              "games": 9,
+              "loses": 5,
+              "scoredGoals": 11,
+              "receivedGoals": 11
+            },
+            "team": {
+              "id": 2970774,
+              "logo": "https://highlightly.net/soccer/images/teams/2970774.png",
+              "name": "Puszcza Niepołomice"
+            },
+            "total": {
+              "wins": 5,
+              "draws": 3,
+              "games": 17,
+              "loses": 9,
+              "scoredGoals": 20,
+              "receivedGoals": 23
+            },
+            "points": 18,
+            "position": 16
+          },
+          {
+            "away": {
               "wins": 3,
               "draws": 3,
               "games": 8,
@@ -535,39 +568,6 @@
               "receivedGoals": 22
             },
             "points": 18,
-            "position": 16
-          },
-          {
-            "away": {
-              "wins": 2,
-              "draws": 1,
-              "games": 7,
-              "loses": 4,
-              "scoredGoals": 9,
-              "receivedGoals": 12
-            },
-            "home": {
-              "wins": 3,
-              "draws": 1,
-              "games": 9,
-              "loses": 5,
-              "scoredGoals": 11,
-              "receivedGoals": 11
-            },
-            "team": {
-              "id": 2970774,
-              "logo": "https://highlightly.net/soccer/images/teams/2970774.png",
-              "name": "Puszcza Niepołomice"
-            },
-            "total": {
-              "wins": 5,
-              "draws": 2,
-              "games": 16,
-              "loses": 9,
-              "scoredGoals": 20,
-              "receivedGoals": 23
-            },
-            "points": 17,
             "position": 17
           },
           {
@@ -13050,9 +13050,9 @@
     "lastRunRequests": 6,
     "quota": {
       "limit": 100,
-      "remaining": 94,
-      "observed_at": "2026-12-06T13:04:30.239161+00:00",
-      "reset_at": "2026-12-07T11:52:00.239161+00:00"
+      "remaining": 88,
+      "observed_at": "2026-12-06T15:36:29.324843+00:00",
+      "reset_at": "2026-12-07T11:52:00.324843+00:00"
     }
   }
 }
