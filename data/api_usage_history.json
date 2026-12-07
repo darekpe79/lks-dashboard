@@ -419,6 +419,21 @@
       "status": "success",
       "trigger": "workflow_dispatch",
       "run_id": "47811631034"
+    },
+    {
+      "id": "47899243629:1",
+      "started": "2026-12-07T19:10:29.783041+00:00",
+      "ended": "2026-12-07T19:10:33.753630+00:00",
+      "requests": 6,
+      "quota": {
+        "limit": 100,
+        "remaining": 94,
+        "observed_at": "2026-12-07T19:10:33.745168+00:00",
+        "reset_at": "2026-12-08T11:52:00.745168+00:00"
+      },
+      "status": "success",
+      "trigger": "schedule",
+      "run_id": "47899243629"
     }
   ]
 }
