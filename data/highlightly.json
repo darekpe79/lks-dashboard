@@ -3,7 +3,7 @@
   "season": 2026,
   "teamId": 2977582,
   "leagueId": 91841,
-  "updated": "2026-12-08T23:32:49.243433+00:00",
+  "updated": "2026-12-09T20:51:05.325783+00:00",
   "standings": {
     "groups": [
       {
@@ -12159,6 +12159,17 @@
               "draw": "23.24%",
               "home": "59.05%"
             }
+          },
+          {
+            "type": "prematch",
+            "modelType": "three-way",
+            "description": "ŁKS Łódź is most likely to win the game against Pogoń Siedlce.",
+            "generatedAt": "2026-12-09T10:07:16.953Z",
+            "probabilities": {
+              "away": "17.97%",
+              "draw": "23.29%",
+              "home": "58.74%"
+            }
           }
         ]
       },
@@ -13144,9 +13155,9 @@
     "lastRunRequests": 6,
     "quota": {
       "limit": 100,
-      "remaining": 88,
-      "observed_at": "2026-12-08T23:32:49.243150+00:00",
-      "reset_at": "2026-12-09T11:52:00.243150+00:00"
+      "remaining": 94,
+      "observed_at": "2026-12-09T20:51:05.325415+00:00",
+      "reset_at": "2026-12-10T11:52:00.325415+00:00"
     }
   }
 }
