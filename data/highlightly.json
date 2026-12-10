@@ -3,7 +3,7 @@
   "season": 2026,
   "teamId": 2977582,
   "leagueId": 91841,
-  "updated": "2026-12-09T20:51:05.325783+00:00",
+  "updated": "2026-12-10T03:00:28.105871+00:00",
   "standings": {
     "groups": [
       {
@@ -111,8 +111,8 @@
           {
             "away": {
               "wins": 2,
-              "draws": 4,
-              "games": 8,
+              "draws": 5,
+              "games": 9,
               "loses": 2,
               "scoredGoals": 12,
               "receivedGoals": 13
@@ -132,13 +132,13 @@
             },
             "total": {
               "wins": 7,
-              "draws": 5,
-              "games": 16,
+              "draws": 6,
+              "games": 17,
               "loses": 4,
               "scoredGoals": 24,
               "receivedGoals": 21
             },
-            "points": 26,
+            "points": 27,
             "position": 4
           },
           {
@@ -251,8 +251,8 @@
             },
             "home": {
               "wins": 4,
-              "draws": 4,
-              "games": 8,
+              "draws": 5,
+              "games": 9,
               "loses": 0,
               "scoredGoals": 15,
               "receivedGoals": 9
@@ -264,13 +264,13 @@
             },
             "total": {
               "wins": 6,
-              "draws": 6,
-              "games": 16,
+              "draws": 7,
+              "games": 17,
               "loses": 4,
               "scoredGoals": 25,
               "receivedGoals": 26
             },
-            "points": 24,
+            "points": 25,
             "position": 8
           },
           {
@@ -13155,9 +13155,9 @@
     "lastRunRequests": 6,
     "quota": {
       "limit": 100,
-      "remaining": 94,
-      "observed_at": "2026-12-09T20:51:05.325415+00:00",
-      "reset_at": "2026-12-10T11:52:00.325415+00:00"
+      "remaining": 88,
+      "observed_at": "2026-12-10T03:00:28.105579+00:00",
+      "reset_at": "2026-12-10T11:52:00.105579+00:00"
     }
   }
 }
