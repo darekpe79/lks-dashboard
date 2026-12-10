@@ -1,0 +1,70 @@
+name: Cache club logos
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/cache_team_logos.py'
+      - '.github/workflows/cache-logos.yml'
+  workflow_dispatch:
+    inputs:
+      replace_existing:
+        description: 'Refresh previously cached crests (e.g. new season)'
+        type: boolean
+        default: false
+      refresh_data:
+        description: 'Also refresh sports data'
+        type: boolean
+        default: false
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: lks-repo-writes
+  cancel-in-progress: false
+jobs:
+  cache:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Refresh sports data once
+        if: github.event_name == 'push' || inputs.refresh_data
+        id: refresh
+        continue-on-error: true
+        env:
+          HIGHLIGHTLY_API_KEY: ${{ secrets.HIGHLIGHTLY_API_KEY }}
+        run: python scripts/refresh_highlightly.py
+      - name: Download missing crests and bundle local copies
+        id: cache
+        env:
+          REPLACE: ${{ inputs.replace_existing }}
+        run: |
+          if [[ "$REPLACE" == "true" ]]; then
+            python scripts/cache_team_logos.py --replace
+          else
+            python scripts/cache_team_logos.py
+          fi
+      - name: Save local logos and snapshot
+        id: save
+        if: ${{ !cancelled() && steps.cache.outcome == 'success' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/logos v2.js index.html data/highlightly.json data/api_usage_history.json API_USAGE.md
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Cache team crests and refresh dashboard"
+          git push
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+      - name: Publish GitHub Pages backup
+        if: steps.save.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main
+      - name: Report sports data refresh failure
+        if: steps.refresh.outcome == 'failure'
+        run: exit 1

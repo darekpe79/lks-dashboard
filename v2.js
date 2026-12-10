@@ -44,7 +44,15 @@ const card=(title,body)=>'<article class="card"><h2>'+esc(title)+'</h2>'+body+'<
 const grid=(...s)=>'<div class="grid">'+s.join("")+'</div>';
 const table=(heads,rows)=>'<div class="scroll"><table><thead><tr>'+heads.map(h=>'<th>'+esc(h)+'</th>').join("")+'</tr></thead><tbody>'+rows.join("")+'</tbody></table></div>';
 const tr=(a,cls="")=>'<tr class="'+cls+'">'+a.map(v=>'<td>'+esc(v)+'</td>').join("")+'</tr>';
-const logo=t=>t?.logo&&/^https:\/\/highlightly\.net\//.test(t.logo)?'<img loading="lazy" src="'+esc(t.logo)+'" alt="">':"";
+// BEGIN GENERATED TEAM LOGOS
+const TEAM_LOGOS={};
+// END GENERATED TEAM LOGOS
+const logo=t=>{
+  const id=String(t?.id??""),src=Object.prototype.hasOwnProperty.call(TEAM_LOGOS,id)?TEAM_LOGOS[id]:null;
+  if(src)return '<img class="team-logo" loading="lazy" decoding="async" src="'+esc(src)+'" alt="">';
+  const name=String(t?.name??"").trim(),abbr=id==="2977582"?"ŁKS":name.split(/\s+/).slice(0,3).map(w=>w[0]).join("").toUpperCase();
+  return '<span class="team-logo logo-fallback" aria-hidden="true">'+esc(abbr||"–")+'</span>';
+};
 const team=t=>'<div class="team">'+logo(t)+esc(t?.name)+'</div>';
 const done=m=>m.state.description==="Finished";
 const score=m=>m.state.score.current;
@@ -503,7 +511,7 @@ function analytics(){
 }
 function render(){
   activeGrid=null;
-  const crest=document.querySelector?.(".crest");if(crest){const t=rows().find(r=>r.team.id===d.teamId)?.team;if(t?.logo)crest.innerHTML=logo(t)}
+  const crest=document.querySelector?.(".crest");if(crest){const t=rows().find(r=>r.team.id===d.teamId)?.team;if(t)crest.innerHTML=logo(t)}
   el("nav").innerHTML=tabs.map((t,i)=>'<a href="'+esc(routeHref(i))+'" data-tab="'+i+'"'+(!routeMissing&&i===tab?' aria-current="page"':'')+'>'+esc(t)+'</a>').join("");
   const match=selected==null?null:d.matches.find(m=>m.id===selected);
   document.title=(routeMissing||selected!=null&&!match?"Nie znaleziono":match?matchName(match):tabs[tab])+" · ŁKS Stats";
