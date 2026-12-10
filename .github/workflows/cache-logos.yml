@@ -33,7 +33,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Refresh sports data once
-        if: github.event_name == 'push' || inputs.refresh_data
+        if: github.event_name == 'workflow_dispatch' && inputs.refresh_data
         id: refresh
         continue-on-error: true
         env:

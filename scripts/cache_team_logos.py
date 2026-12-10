@@ -71,26 +71,33 @@ def fetch_one(item, replace=False):
     old = path.read_bytes() if path.exists() else b""
     if valid_png(old) and not replace:
         return tid, "cached", None
-    # When logo=null, try the same ID-based public URL used by other teams.
-    url = team["logo"] or PREFIX+tid+".png"
-    if url != PREFIX+tid+".png":
-        return tid, "retained" if valid_png(old) else "missing", "Unexpected logo URL"
-    try:
-        req = Request(url, headers={"User-Agent":"LKS-Stats/1.0 (club crest cache)","Accept":"image/png"})
-        with urlopen(req, timeout=15) as response:
-            if response.geturl() != url:
-                raise ValueError("Unexpected redirect")
-            if response.headers.get_content_type() not in ("image/png","application/octet-stream"):
-                raise ValueError("Not a PNG response")
-            data = response.read(MAX_BYTES+1)
-        if not valid_png(data):
-            raise ValueError("Invalid PNG")
-        tmp = path.with_suffix(".tmp")
-        tmp.write_bytes(data)
-        tmp.replace(path)
-        return tid, "downloaded", url
-    except Exception as exc:
-        return tid, "retained" if valid_png(old) else "missing", str(exc)
+    # Use the provider's canonical URL; Stal's official website supplies
+    # its current crest when the provider has no image.
+    canonical = PREFIX+tid+".png"
+    url = team["logo"] or canonical
+    official = {"5921191":"https://stalrzeszow.pl/wp-content/uploads/2019/07/STAL-RZESZOW.png"}
+    candidates = [url] if url == canonical else []
+    if tid in official:
+        candidates.append(official[tid])
+    errors = []
+    for url in candidates:
+        try:
+            req = Request(url, headers={"User-Agent":"LKS-Stats/1.0 (club crest cache)","Accept":"image/png"})
+            with urlopen(req, timeout=15) as response:
+                if response.geturl() != url:
+                    raise ValueError("Unexpected redirect")
+                if response.headers.get_content_type() not in ("image/png","application/octet-stream"):
+                    raise ValueError("Not a PNG response")
+                data = response.read(MAX_BYTES+1)
+            if not valid_png(data):
+                raise ValueError("Invalid PNG")
+            tmp = path.with_suffix(".tmp")
+            tmp.write_bytes(data)
+            tmp.replace(path)
+            return tid, "downloaded", url
+        except Exception as exc:
+            errors.append(str(exc))
+    return tid, "retained" if valid_png(old) else "missing", "; ".join(errors) or "Unexpected logo URL"
 
 def bundle():
     encoded = {}
