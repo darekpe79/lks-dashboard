@@ -79,6 +79,11 @@
     "sha256": "f7c63b6186e82ba81f0a8f7738caa0eb0e402914abb76974430546d70cdf55d0",
     "source": "https://highlightly.net/soccer/images/teams/5917787.png"
   },
+  "5921191": {
+    "name": "Stal Rzeszów",
+    "sha256": "b71eac255d2070bf97aae32aa955dccd11bf4bc7d48bc6ab7188b60af9df9d62",
+    "source": "https://stalrzeszow.pl/wp-content/uploads/2019/07/STAL-RZESZOW.png"
+  },
   "5924595": {
     "name": "Unia Skierniewice",
     "sha256": "7b103d213b6f7956a2ca0e6ba17c8bddbc1916220ce860d2c5a1187c53ae14de",
