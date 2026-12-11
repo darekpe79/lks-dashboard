@@ -3,7 +3,7 @@
   "season": 2026,
   "teamId": 2977582,
   "leagueId": 91841,
-  "updated": "2026-12-11T05:53:05.519747+00:00",
+  "updated": "2026-12-11T23:23:51.002042+00:00",
   "standings": {
     "groups": [
       {
@@ -78,11 +78,11 @@
           {
             "away": {
               "wins": 3,
-              "draws": 2,
-              "games": 7,
+              "draws": 3,
+              "games": 8,
               "loses": 2,
-              "scoredGoals": 10,
-              "receivedGoals": 5
+              "scoredGoals": 11,
+              "receivedGoals": 6
             },
             "home": {
               "wins": 4,
@@ -99,13 +99,13 @@
             },
             "total": {
               "wins": 7,
-              "draws": 6,
-              "games": 17,
+              "draws": 7,
+              "games": 18,
               "loses": 4,
-              "scoredGoals": 25,
-              "receivedGoals": 15
+              "scoredGoals": 26,
+              "receivedGoals": 16
             },
-            "points": 27,
+            "points": 28,
             "position": 3
           },
           {
@@ -153,10 +153,10 @@
             "home": {
               "wins": 5,
               "draws": 2,
-              "games": 8,
-              "loses": 1,
-              "scoredGoals": 18,
-              "receivedGoals": 7
+              "games": 9,
+              "loses": 2,
+              "scoredGoals": 19,
+              "receivedGoals": 9
             },
             "team": {
               "id": 293528,
@@ -166,10 +166,10 @@
             "total": {
               "wins": 7,
               "draws": 4,
-              "games": 17,
-              "loses": 6,
-              "scoredGoals": 26,
-              "receivedGoals": 22
+              "games": 18,
+              "loses": 7,
+              "scoredGoals": 27,
+              "receivedGoals": 24
             },
             "points": 25,
             "position": 5
@@ -416,11 +416,11 @@
             },
             "home": {
               "wins": 3,
-              "draws": 5,
-              "games": 8,
+              "draws": 6,
+              "games": 9,
               "loses": 0,
-              "scoredGoals": 11,
-              "receivedGoals": 7
+              "scoredGoals": 12,
+              "receivedGoals": 8
             },
             "team": {
               "id": 2969923,
@@ -429,13 +429,13 @@
             },
             "total": {
               "wins": 3,
-              "draws": 11,
-              "games": 17,
+              "draws": 12,
+              "games": 18,
               "loses": 3,
-              "scoredGoals": 21,
-              "receivedGoals": 22
+              "scoredGoals": 22,
+              "receivedGoals": 23
             },
-            "points": 20,
+            "points": 21,
             "position": 13
           },
           {
@@ -572,12 +572,12 @@
           },
           {
             "away": {
-              "wins": 2,
+              "wins": 3,
               "draws": 2,
-              "games": 9,
+              "games": 10,
               "loses": 5,
-              "scoredGoals": 7,
-              "receivedGoals": 15
+              "scoredGoals": 9,
+              "receivedGoals": 16
             },
             "home": {
               "wins": 2,
@@ -593,14 +593,14 @@
               "name": "Odra Opole"
             },
             "total": {
-              "wins": 4,
+              "wins": 5,
               "draws": 3,
-              "games": 17,
+              "games": 18,
               "loses": 10,
-              "scoredGoals": 15,
-              "receivedGoals": 27
+              "scoredGoals": 17,
+              "receivedGoals": 28
             },
-            "points": 15,
+            "points": 18,
             "position": 18
           }
         ]
@@ -12181,6 +12181,17 @@
               "draw": "23.35%",
               "home": "58.59%"
             }
+          },
+          {
+            "type": "prematch",
+            "modelType": "three-way",
+            "description": "ŁKS Łódź is most likely to win the game against Pogoń Siedlce.",
+            "generatedAt": "2026-12-11T10:55:56.009Z",
+            "probabilities": {
+              "away": "18.09%",
+              "draw": "23.32%",
+              "home": "58.59%"
+            }
           }
         ]
       },
@@ -13166,9 +13177,9 @@
     "lastRunRequests": 6,
     "quota": {
       "limit": 100,
-      "remaining": 88,
-      "observed_at": "2026-12-11T05:53:05.519428+00:00",
-      "reset_at": "2026-12-11T11:52:00.519428+00:00"
+      "remaining": 94,
+      "observed_at": "2026-12-11T23:23:51.001653+00:00",
+      "reset_at": "2026-12-12T11:52:01.001653+00:00"
     }
   }
 }
