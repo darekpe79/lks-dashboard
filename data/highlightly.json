@@ -3,7 +3,7 @@
   "season": 2026,
   "teamId": 2977582,
   "leagueId": 91841,
-  "updated": "2026-12-12T11:43:44.239936+00:00",
+  "updated": "2026-12-12T22:04:46.104554+00:00",
   "standings": {
     "groups": [
       {
@@ -110,12 +110,45 @@
           },
           {
             "away": {
+              "wins": 4,
+              "draws": 1,
+              "games": 11,
+              "loses": 6,
+              "scoredGoals": 16,
+              "receivedGoals": 17
+            },
+            "home": {
+              "wins": 5,
+              "draws": 0,
+              "games": 7,
+              "loses": 2,
+              "scoredGoals": 11,
+              "receivedGoals": 7
+            },
+            "team": {
+              "id": 2975880,
+              "logo": "https://highlightly.net/soccer/images/teams/2975880.png",
+              "name": "Warta Poznań"
+            },
+            "total": {
+              "wins": 9,
+              "draws": 1,
+              "games": 18,
+              "loses": 8,
+              "scoredGoals": 27,
+              "receivedGoals": 24
+            },
+            "points": 28,
+            "position": 4
+          },
+          {
+            "away": {
               "wins": 2,
               "draws": 5,
-              "games": 9,
-              "loses": 2,
+              "games": 10,
+              "loses": 3,
               "scoredGoals": 12,
-              "receivedGoals": 13
+              "receivedGoals": 18
             },
             "home": {
               "wins": 5,
@@ -133,13 +166,46 @@
             "total": {
               "wins": 7,
               "draws": 6,
-              "games": 17,
-              "loses": 4,
+              "games": 18,
+              "loses": 5,
               "scoredGoals": 24,
-              "receivedGoals": 21
+              "receivedGoals": 26
             },
             "points": 27,
-            "position": 4
+            "position": 5
+          },
+          {
+            "away": {
+              "wins": 2,
+              "draws": 3,
+              "games": 9,
+              "loses": 4,
+              "scoredGoals": 6,
+              "receivedGoals": 10
+            },
+            "home": {
+              "wins": 5,
+              "draws": 1,
+              "games": 9,
+              "loses": 3,
+              "scoredGoals": 18,
+              "receivedGoals": 9
+            },
+            "team": {
+              "id": 5917787,
+              "logo": "https://highlightly.net/soccer/images/teams/5917787.png",
+              "name": "Ruch Chorzów"
+            },
+            "total": {
+              "wins": 7,
+              "draws": 4,
+              "games": 18,
+              "loses": 7,
+              "scoredGoals": 24,
+              "receivedGoals": 19
+            },
+            "points": 25,
+            "position": 6
           },
           {
             "away": {
@@ -172,49 +238,16 @@
               "receivedGoals": 24
             },
             "points": 25,
-            "position": 5
-          },
-          {
-            "away": {
-              "wins": 4,
-              "draws": 1,
-              "games": 11,
-              "loses": 6,
-              "scoredGoals": 16,
-              "receivedGoals": 17
-            },
-            "home": {
-              "wins": 4,
-              "draws": 0,
-              "games": 6,
-              "loses": 2,
-              "scoredGoals": 9,
-              "receivedGoals": 6
-            },
-            "team": {
-              "id": 2975880,
-              "logo": "https://highlightly.net/soccer/images/teams/2975880.png",
-              "name": "Warta Poznań"
-            },
-            "total": {
-              "wins": 8,
-              "draws": 1,
-              "games": 17,
-              "loses": 8,
-              "scoredGoals": 25,
-              "receivedGoals": 23
-            },
-            "points": 25,
-            "position": 6
+            "position": 7
           },
           {
             "away": {
               "wins": 2,
               "draws": 1,
-              "games": 8,
-              "loses": 5,
-              "scoredGoals": 11,
-              "receivedGoals": 13
+              "games": 9,
+              "loses": 6,
+              "scoredGoals": 12,
+              "receivedGoals": 16
             },
             "home": {
               "wins": 6,
@@ -232,22 +265,22 @@
             "total": {
               "wins": 8,
               "draws": 1,
-              "games": 17,
-              "loses": 8,
-              "scoredGoals": 29,
-              "receivedGoals": 28
+              "games": 18,
+              "loses": 9,
+              "scoredGoals": 30,
+              "receivedGoals": 31
             },
             "points": 25,
-            "position": 7
+            "position": 8
           },
           {
             "away": {
               "wins": 2,
               "draws": 2,
-              "games": 8,
-              "loses": 4,
-              "scoredGoals": 10,
-              "receivedGoals": 17
+              "games": 9,
+              "loses": 5,
+              "scoredGoals": 11,
+              "receivedGoals": 19
             },
             "home": {
               "wins": 4,
@@ -265,13 +298,46 @@
             "total": {
               "wins": 6,
               "draws": 7,
-              "games": 17,
-              "loses": 4,
-              "scoredGoals": 25,
-              "receivedGoals": 26
+              "games": 18,
+              "loses": 5,
+              "scoredGoals": 26,
+              "receivedGoals": 28
             },
             "points": 25,
-            "position": 8
+            "position": 9
+          },
+          {
+            "away": {
+              "wins": 3,
+              "draws": 1,
+              "games": 8,
+              "loses": 4,
+              "scoredGoals": 13,
+              "receivedGoals": 11
+            },
+            "home": {
+              "wins": 4,
+              "draws": 2,
+              "games": 10,
+              "loses": 4,
+              "scoredGoals": 13,
+              "receivedGoals": 11
+            },
+            "team": {
+              "id": 12553034,
+              "logo": "https://highlightly.net/soccer/images/teams/12553034.png",
+              "name": "Pogoń Grod. Mazowiecki"
+            },
+            "total": {
+              "wins": 7,
+              "draws": 3,
+              "games": 18,
+              "loses": 8,
+              "scoredGoals": 26,
+              "receivedGoals": 22
+            },
+            "points": 24,
+            "position": 10
           },
           {
             "away": {
@@ -304,7 +370,7 @@
               "receivedGoals": 27
             },
             "points": 24,
-            "position": 9
+            "position": 11
           },
           {
             "away": {
@@ -337,72 +403,6 @@
               "receivedGoals": 32
             },
             "points": 24,
-            "position": 10
-          },
-          {
-            "away": {
-              "wins": 2,
-              "draws": 3,
-              "games": 9,
-              "loses": 4,
-              "scoredGoals": 6,
-              "receivedGoals": 10
-            },
-            "home": {
-              "wins": 4,
-              "draws": 1,
-              "games": 8,
-              "loses": 3,
-              "scoredGoals": 13,
-              "receivedGoals": 9
-            },
-            "team": {
-              "id": 5917787,
-              "logo": "https://highlightly.net/soccer/images/teams/5917787.png",
-              "name": "Ruch Chorzów"
-            },
-            "total": {
-              "wins": 6,
-              "draws": 4,
-              "games": 17,
-              "loses": 7,
-              "scoredGoals": 19,
-              "receivedGoals": 19
-            },
-            "points": 22,
-            "position": 11
-          },
-          {
-            "away": {
-              "wins": 3,
-              "draws": 1,
-              "games": 8,
-              "loses": 4,
-              "scoredGoals": 13,
-              "receivedGoals": 11
-            },
-            "home": {
-              "wins": 3,
-              "draws": 2,
-              "games": 9,
-              "loses": 4,
-              "scoredGoals": 10,
-              "receivedGoals": 10
-            },
-            "team": {
-              "id": 12553034,
-              "logo": "https://highlightly.net/soccer/images/teams/12553034.png",
-              "name": "Pogoń Grod. Mazowiecki"
-            },
-            "total": {
-              "wins": 6,
-              "draws": 3,
-              "games": 17,
-              "loses": 8,
-              "scoredGoals": 23,
-              "receivedGoals": 21
-            },
-            "points": 21,
             "position": 12
           },
           {
@@ -12192,6 +12192,17 @@
               "draw": "23.32%",
               "home": "58.59%"
             }
+          },
+          {
+            "type": "prematch",
+            "modelType": "three-way",
+            "description": "ŁKS Łódź is most likely to win the game against Pogoń Siedlce.",
+            "generatedAt": "2026-12-12T14:00:47.359Z",
+            "probabilities": {
+              "away": "18.15%",
+              "draw": "23.33%",
+              "home": "58.51%"
+            }
           }
         ]
       },
@@ -13177,9 +13188,9 @@
     "lastRunRequests": 6,
     "quota": {
       "limit": 100,
-      "remaining": 54,
-      "observed_at": "2026-12-12T11:43:44.239642+00:00",
-      "reset_at": "2026-12-12T11:52:00.239642+00:00"
+      "remaining": 94,
+      "observed_at": "2026-12-12T22:04:46.104248+00:00",
+      "reset_at": "2026-12-13T11:52:00.104248+00:00"
     }
   }
 }
