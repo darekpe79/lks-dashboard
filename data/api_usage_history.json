@@ -809,6 +809,21 @@
       "status": "success",
       "trigger": "schedule",
       "run_id": "49072899653"
+    },
+    {
+      "id": "49077234724:1",
+      "started": "2026-12-13T06:33:25.813372+00:00",
+      "ended": "2026-12-13T06:33:28.327473+00:00",
+      "requests": 6,
+      "quota": {
+        "limit": 100,
+        "remaining": 76,
+        "observed_at": "2026-12-13T06:33:28.314440+00:00",
+        "reset_at": "2026-12-13T11:52:00.314440+00:00"
+      },
+      "status": "success",
+      "trigger": "schedule",
+      "run_id": "49077234724"
     }
   ]
 }
