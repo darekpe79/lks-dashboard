@@ -3,7 +3,7 @@
   "season": 2026,
   "teamId": 2977582,
   "leagueId": 91841,
-  "updated": "2026-12-14T06:38:12.030228+00:00",
+  "updated": "2026-12-14T08:05:25.345020+00:00",
   "standings": {
     "groups": [
       {
@@ -1524,6 +1524,40 @@
         "id": 5917787,
         "logo": "https://highlightly.net/soccer/images/teams/5917787.png",
         "name": "Ruch Chorzów"
+      },
+      "league": {
+        "id": 91841,
+        "logo": "https://highlightly.net/soccer/images/leagues/91841.png",
+        "name": "I Liga",
+        "season": 2026
+      }
+    },
+    {
+      "id": 1326194929,
+      "round": "Regular Season - 28",
+      "date": "2027-04-17T15:00:00.000Z",
+      "country": {
+        "code": "PL",
+        "name": "Poland",
+        "logo": "https://highlightly.net/soccer/images/countries/PL.svg"
+      },
+      "state": {
+        "clock": null,
+        "score": {
+          "current": null,
+          "penalties": null
+        },
+        "description": "Not started"
+      },
+      "awayTeam": {
+        "id": 2977582,
+        "logo": "https://highlightly.net/soccer/images/teams/2977582.png",
+        "name": "ŁKS Łódź"
+      },
+      "homeTeam": {
+        "id": 2969923,
+        "logo": "https://highlightly.net/soccer/images/teams/2969923.png",
+        "name": "Podbeskidzie Bielsko-Biała"
       },
       "league": {
         "id": 91841,
@@ -13602,6 +13636,40 @@
         "name": "I Liga",
         "season": 2026
       }
+    },
+    {
+      "id": 1326193227,
+      "round": "Regular Season - 28",
+      "date": "2027-04-17T15:00:00.000Z",
+      "country": {
+        "code": "PL",
+        "name": "Poland",
+        "logo": "https://highlightly.net/soccer/images/countries/PL.svg"
+      },
+      "state": {
+        "clock": null,
+        "score": {
+          "current": null,
+          "penalties": null
+        },
+        "description": "Not started"
+      },
+      "awayTeam": {
+        "id": 10923369,
+        "logo": "https://highlightly.net/soccer/images/teams/10923369.png",
+        "name": "Polonia Bytom"
+      },
+      "homeTeam": {
+        "id": 2964817,
+        "logo": "https://highlightly.net/soccer/images/teams/2964817.png",
+        "name": "Chrobry Głogów"
+      },
+      "league": {
+        "id": 91841,
+        "logo": "https://highlightly.net/soccer/images/leagues/91841.png",
+        "name": "I Liga",
+        "season": 2026
+      }
     }
   ],
   "warnings": [],
@@ -13609,9 +13677,9 @@
     "lastRunRequests": 6,
     "quota": {
       "limit": 100,
-      "remaining": 77,
-      "observed_at": "2026-12-14T06:38:12.029735+00:00",
-      "reset_at": "2026-12-14T11:52:00.029735+00:00"
+      "remaining": 71,
+      "observed_at": "2026-12-14T08:05:25.344721+00:00",
+      "reset_at": "2026-12-14T11:52:00.344721+00:00"
     }
   }
 }
