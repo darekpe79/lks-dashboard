@@ -3,7 +3,7 @@
   "season": 2026,
   "teamId": 2977582,
   "leagueId": 91841,
-  "updated": "2026-12-14T09:53:11.725244+00:00",
+  "updated": "2026-12-15T01:31:55.370413+00:00",
   "standings": {
     "groups": [
       {
@@ -308,6 +308,39 @@
           },
           {
             "away": {
+              "wins": 4,
+              "draws": 3,
+              "games": 11,
+              "loses": 4,
+              "scoredGoals": 12,
+              "receivedGoals": 15
+            },
+            "home": {
+              "wins": 3,
+              "draws": 1,
+              "games": 7,
+              "loses": 3,
+              "scoredGoals": 12,
+              "receivedGoals": 12
+            },
+            "team": {
+              "id": 5921191,
+              "logo": null,
+              "name": "Stal Rzeszów"
+            },
+            "total": {
+              "wins": 7,
+              "draws": 4,
+              "games": 18,
+              "loses": 7,
+              "scoredGoals": 24,
+              "receivedGoals": 27
+            },
+            "points": 25,
+            "position": 10
+          },
+          {
+            "away": {
               "wins": 3,
               "draws": 1,
               "games": 8,
@@ -337,7 +370,7 @@
               "receivedGoals": 33
             },
             "points": 25,
-            "position": 10
+            "position": 11
           },
           {
             "away": {
@@ -368,39 +401,6 @@
               "loses": 8,
               "scoredGoals": 26,
               "receivedGoals": 22
-            },
-            "points": 24,
-            "position": 11
-          },
-          {
-            "away": {
-              "wins": 4,
-              "draws": 2,
-              "games": 10,
-              "loses": 4,
-              "scoredGoals": 12,
-              "receivedGoals": 15
-            },
-            "home": {
-              "wins": 3,
-              "draws": 1,
-              "games": 7,
-              "loses": 3,
-              "scoredGoals": 12,
-              "receivedGoals": 12
-            },
-            "team": {
-              "id": 5921191,
-              "logo": null,
-              "name": "Stal Rzeszów"
-            },
-            "total": {
-              "wins": 7,
-              "draws": 3,
-              "games": 17,
-              "loses": 7,
-              "scoredGoals": 24,
-              "receivedGoals": 27
             },
             "points": 24,
             "position": 12
@@ -548,8 +548,8 @@
             },
             "home": {
               "wins": 1,
-              "draws": 3,
-              "games": 9,
+              "draws": 4,
+              "games": 10,
               "loses": 5,
               "scoredGoals": 3,
               "receivedGoals": 11
@@ -561,13 +561,13 @@
             },
             "total": {
               "wins": 4,
-              "draws": 6,
-              "games": 17,
+              "draws": 7,
+              "games": 18,
               "loses": 7,
               "scoredGoals": 18,
               "receivedGoals": 22
             },
-            "points": 18,
+            "points": 19,
             "position": 17
           },
           {
@@ -13677,9 +13677,9 @@
     "lastRunRequests": 6,
     "quota": {
       "limit": 100,
-      "remaining": 54,
-      "observed_at": "2026-12-14T09:53:11.724876+00:00",
-      "reset_at": "2026-12-14T11:52:00.724876+00:00"
+      "remaining": 94,
+      "observed_at": "2026-12-15T01:31:55.370068+00:00",
+      "reset_at": "2026-12-15T11:52:00.370068+00:00"
     }
   }
 }
