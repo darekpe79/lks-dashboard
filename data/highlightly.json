@@ -3,7 +3,7 @@
   "season": 2026,
   "teamId": 2977582,
   "leagueId": 91841,
-  "updated": "2026-12-21T00:56:58.587634+00:00",
+  "updated": "2026-12-21T15:06:40.200986+00:00",
   "standings": {
     "groups": [
       {
@@ -1558,6 +1558,40 @@
         "id": 2969923,
         "logo": "https://highlightly.net/soccer/images/teams/2969923.png",
         "name": "Podbeskidzie Bielsko-Biała"
+      },
+      "league": {
+        "id": 91841,
+        "logo": "https://highlightly.net/soccer/images/leagues/91841.png",
+        "name": "I Liga",
+        "season": 2026
+      }
+    },
+    {
+      "id": 1326203439,
+      "round": "Regular Season - 29",
+      "date": "2027-04-24T15:00:00.000Z",
+      "country": {
+        "code": "PL",
+        "name": "Poland",
+        "logo": "https://highlightly.net/soccer/images/countries/PL.svg"
+      },
+      "state": {
+        "clock": null,
+        "score": {
+          "current": null,
+          "penalties": null
+        },
+        "description": "Not started"
+      },
+      "awayTeam": {
+        "id": 2975880,
+        "logo": "https://highlightly.net/soccer/images/teams/2975880.png",
+        "name": "Warta Poznań"
+      },
+      "homeTeam": {
+        "id": 2977582,
+        "logo": "https://highlightly.net/soccer/images/teams/2977582.png",
+        "name": "ŁKS Łódź"
       },
       "league": {
         "id": 91841,
@@ -13670,6 +13704,40 @@
         "name": "I Liga",
         "season": 2026
       }
+    },
+    {
+      "id": 1326205141,
+      "round": "Regular Season - 29",
+      "date": "2027-04-24T15:00:00.000Z",
+      "country": {
+        "code": "PL",
+        "name": "Poland",
+        "logo": "https://highlightly.net/soccer/images/countries/PL.svg"
+      },
+      "state": {
+        "clock": null,
+        "score": {
+          "current": null,
+          "penalties": null
+        },
+        "description": "Not started"
+      },
+      "awayTeam": {
+        "id": 5924595,
+        "logo": "https://highlightly.net/soccer/images/teams/5924595.png",
+        "name": "Unia Skierniewice"
+      },
+      "homeTeam": {
+        "id": 10923369,
+        "logo": "https://highlightly.net/soccer/images/teams/10923369.png",
+        "name": "Polonia Bytom"
+      },
+      "league": {
+        "id": 91841,
+        "logo": "https://highlightly.net/soccer/images/leagues/91841.png",
+        "name": "I Liga",
+        "season": 2026
+      }
     }
   ],
   "warnings": [],
@@ -13677,9 +13745,9 @@
     "lastRunRequests": 6,
     "quota": {
       "limit": 100,
-      "remaining": 52,
-      "observed_at": "2026-12-21T00:56:58.587303+00:00",
-      "reset_at": "2026-12-21T11:52:00.587303+00:00"
+      "remaining": 94,
+      "observed_at": "2026-12-21T15:06:40.200636+00:00",
+      "reset_at": "2026-12-22T11:52:00.200636+00:00"
     }
   }
 }
