@@ -1,18 +1,18 @@
 # Highlightly — zużycie API
 
-Raport wygenerowany: **21.12.2026 16:06:40 CET**.
+Raport wygenerowany: **21.12.2026 22:03:21 CET**.
 
 ## Limit RapidAPI
 
 - Plan Basic: **100 zapytań na okres dzienny**. Nie ma wspólnej puli miesięcznej.
-- Ostatni odczyt: **94/100 pozostało**, 6 wykorzystano w okresie limitu.
-- Czas odczytu: 21.12.2026 16:06:40 CET. To nie jest odczyt na żywo między aktualizacjami.
+- Ostatni odczyt: **88/100 pozostało**, 12 wykorzystano w okresie limitu.
+- Czas odczytu: 21.12.2026 22:03:21 CET. To nie jest odczyt na żywo między aktualizacjami.
 - Przewidywane odnowienie limitu wg nagłówka: 22.12.2026 12:52:00 CET.
 
 ## Statystyki naszego kolektora
 
-- Dzisiaj (2026-12-21, czas polski): **24** zarejestrowanych prób zapytań.
-- Miesiąc 2026-12: **636** zarejestrowanych prób zapytań.
+- Dzisiaj (2026-12-21, czas polski): **30** zarejestrowanych prób zapytań.
+- Miesiąc 2026-12: **642** zarejestrowanych prób zapytań.
 - Teoretyczna pojemność 31 pełnych okresów dziennych: **3100**.
 - Po dzisiejszym dniu pozostaje 10 dni kalendarzowych (orientacyjnie 1000 zapytań w kolejnych pełnych okresach; nie jest to saldo RapidAPI).
 
@@ -22,13 +22,13 @@ Historia obejmuje zapisany snapshot z 04.12.2026 15:33:41 CET i kolejne zarejest
 
 | Miesiąc | Zarejestrowane zapytania |
 |---|---:|
-| 2026-12 | 636 |
+| 2026-12 | 642 |
 
 ## Dni bieżącego miesiąca
 
 | Data | Zarejestrowane zapytania |
 |---|---:|
-| 2026-12-21 | 24 |
+| 2026-12-21 | 30 |
 | 2026-12-20 | 42 |
 | 2026-12-19 | 54 |
 | 2026-12-18 | 30 |
@@ -51,6 +51,7 @@ Historia obejmuje zapisany snapshot z 04.12.2026 15:33:41 CET i kolejne zarejest
 
 | Zakończenie (PL) | Zapytania | Pozostało wg API w tym uruchomieniu | Status | Tryb |
 |---|---:|---:|---|---|
+| 21.12.2026 22:03:21 CET | 6 | 88/100 | OK | [schedule](https://github.com/darekpe79/lks-dashboard/actions/runs/50898475085) |
 | 21.12.2026 16:06:40 CET | 6 | 94/100 | OK | [schedule](https://github.com/darekpe79/lks-dashboard/actions/runs/50829778343) |
 | 21.12.2026 01:56:58 CET | 6 | 52/100 | OK | [schedule](https://github.com/darekpe79/lks-dashboard/actions/runs/50704164957) |
 | 21.12.2026 01:36:17 CET | 6 | 58/100 | OK | [schedule](https://github.com/darekpe79/lks-dashboard/actions/runs/50701903393) |
@@ -80,6 +81,5 @@ Historia obejmuje zapisany snapshot z 04.12.2026 15:33:41 CET i kolejne zarejest
 | 17.12.2026 13:57:25 CET | 6 | 94/100 | OK | [schedule](https://github.com/darekpe79/lks-dashboard/actions/runs/50058086434) |
 | 16.12.2026 22:03:33 CET | 6 | 88/100 | OK | [schedule](https://github.com/darekpe79/lks-dashboard/actions/runs/49904260795) |
 | 16.12.2026 18:10:15 CET | 6 | 94/100 | OK | [schedule](https://github.com/darekpe79/lks-dashboard/actions/runs/49855478962) |
-| 16.12.2026 06:56:52 CET | 6 | 58/100 | OK | [schedule](https://github.com/darekpe79/lks-dashboard/actions/runs/49730559428) |
 
 Pełna historia: [data/api_usage_history.json](data/api_usage_history.json). Raport aktualizuje się po każdej zakończonej aktualizacji, również nieudanej, jeśli workflow zdoła zapisać zmiany.
