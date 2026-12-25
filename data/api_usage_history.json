@@ -1814,6 +1814,21 @@
       "status": "success",
       "trigger": "schedule",
       "run_id": "51831039863"
+    },
+    {
+      "id": "51840183824:1",
+      "started": "2026-12-25T20:00:10.047864+00:00",
+      "ended": "2026-12-25T20:00:13.295698+00:00",
+      "requests": 6,
+      "quota": {
+        "limit": 100,
+        "remaining": 82,
+        "observed_at": "2026-12-25T20:00:13.281034+00:00",
+        "reset_at": "2026-12-26T11:52:00.281034+00:00"
+      },
+      "status": "success",
+      "trigger": "schedule",
+      "run_id": "51840183824"
     }
   ]
 }
