@@ -1979,6 +1979,21 @@
       "status": "success",
       "trigger": "schedule",
       "run_id": "52016290450"
+    },
+    {
+      "id": "52024128161:1",
+      "started": "2026-12-26T23:21:07.784861+00:00",
+      "ended": "2026-12-26T23:21:10.284932+00:00",
+      "requests": 6,
+      "quota": {
+        "limit": 100,
+        "remaining": 64,
+        "observed_at": "2026-12-26T23:21:10.272228+00:00",
+        "reset_at": "2026-12-27T11:52:00.272228+00:00"
+      },
+      "status": "success",
+      "trigger": "schedule",
+      "run_id": "52024128161"
     }
   ]
 }
