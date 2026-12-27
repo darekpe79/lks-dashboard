@@ -1994,6 +1994,21 @@
       "status": "success",
       "trigger": "schedule",
       "run_id": "52024128161"
+    },
+    {
+      "id": "52034904084:1",
+      "started": "2026-12-27T00:59:19.575840+00:00",
+      "ended": "2026-12-27T00:59:21.271583+00:00",
+      "requests": 6,
+      "quota": {
+        "limit": 100,
+        "remaining": 58,
+        "observed_at": "2026-12-27T00:59:21.260619+00:00",
+        "reset_at": "2026-12-27T11:52:00.260619+00:00"
+      },
+      "status": "success",
+      "trigger": "schedule",
+      "run_id": "52034904084"
     }
   ]
 }
