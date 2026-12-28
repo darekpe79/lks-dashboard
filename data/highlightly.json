@@ -3,7 +3,7 @@
   "season": 2026,
   "teamId": 2977582,
   "leagueId": 91841,
-  "updated": "2026-12-28T01:57:29.895942+00:00",
+  "updated": "2026-12-28T16:30:45.830297+00:00",
   "standings": {
     "groups": [
       {
@@ -1592,6 +1592,40 @@
         "id": 2977582,
         "logo": "https://highlightly.net/soccer/images/teams/2977582.png",
         "name": "ŁKS Łódź"
+      },
+      "league": {
+        "id": 91841,
+        "logo": "https://highlightly.net/soccer/images/leagues/91841.png",
+        "name": "I Liga",
+        "season": 2026
+      }
+    },
+    {
+      "id": 1326210247,
+      "round": "Regular Season - 30",
+      "date": "2027-05-01T15:00:00.000Z",
+      "country": {
+        "code": "PL",
+        "name": "Poland",
+        "logo": "https://highlightly.net/soccer/images/countries/PL.svg"
+      },
+      "state": {
+        "clock": null,
+        "score": {
+          "current": null,
+          "penalties": null
+        },
+        "description": "Not started"
+      },
+      "awayTeam": {
+        "id": 2977582,
+        "logo": "https://highlightly.net/soccer/images/teams/2977582.png",
+        "name": "ŁKS Łódź"
+      },
+      "homeTeam": {
+        "id": 13820173,
+        "logo": "https://highlightly.net/soccer/images/teams/13820173.png",
+        "name": "Polonia Warszawa"
       },
       "league": {
         "id": 91841,
@@ -13738,6 +13772,40 @@
         "name": "I Liga",
         "season": 2026
       }
+    },
+    {
+      "id": 1326208545,
+      "round": "Regular Season - 30",
+      "date": "2027-05-01T15:00:00.000Z",
+      "country": {
+        "code": "PL",
+        "name": "Poland",
+        "logo": "https://highlightly.net/soccer/images/countries/PL.svg"
+      },
+      "state": {
+        "clock": null,
+        "score": {
+          "current": null,
+          "penalties": null
+        },
+        "description": "Not started"
+      },
+      "awayTeam": {
+        "id": 10923369,
+        "logo": "https://highlightly.net/soccer/images/teams/10923369.png",
+        "name": "Polonia Bytom"
+      },
+      "homeTeam": {
+        "id": 2969072,
+        "logo": "https://highlightly.net/soccer/images/teams/2969072.png",
+        "name": "Odra Opole"
+      },
+      "league": {
+        "id": 91841,
+        "logo": "https://highlightly.net/soccer/images/leagues/91841.png",
+        "name": "I Liga",
+        "season": 2026
+      }
     }
   ],
   "warnings": [],
@@ -13745,9 +13813,9 @@
     "lastRunRequests": 6,
     "quota": {
       "limit": 100,
-      "remaining": 53,
-      "observed_at": "2026-12-28T01:57:29.895758+00:00",
-      "reset_at": "2026-12-28T11:52:00.895758+00:00"
+      "remaining": 94,
+      "observed_at": "2026-12-28T16:30:45.829917+00:00",
+      "reset_at": "2026-12-29T11:52:00.829917+00:00"
     }
   }
 }
