@@ -2354,6 +2354,21 @@
       "status": "success",
       "trigger": "schedule",
       "run_id": "53028309088"
+    },
+    {
+      "id": "53154787421:1",
+      "started": "2027-01-01T14:54:10.160337+00:00",
+      "ended": "2027-01-01T14:54:16.854768+00:00",
+      "requests": 6,
+      "quota": {
+        "limit": 100,
+        "remaining": 94,
+        "observed_at": "2027-01-01T14:54:16.844861+00:00",
+        "reset_at": "2027-01-02T11:52:00.844861+00:00"
+      },
+      "status": "success",
+      "trigger": "schedule",
+      "run_id": "53154787421"
     }
   ]
 }
